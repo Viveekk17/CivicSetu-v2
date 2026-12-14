@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicSetu — Turn Civic Action Into Verified Impact</title>
+  <meta name="description" content="AI-verified cleanups. Earn credits. Redeem for real trees through NGO partners.">
+  <link rel="icon" type="image/png" href="/assets/civicsetu-brand.png">
+
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/landing.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.91.0/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="/js/pages/landing.js"></script>
+</head>
+<body class="landing">
+
+  <!-- Decorative background glows (static) -->
+  <div class="glows" aria-hidden="true">
+    <div class="glow glow-left"></div>
+    <div class="glow glow-right"></div>
+  </div>
+
+  <!-- ============ Top navigation ============ -->
+  <header class="landing-nav">
+    <a href="/" class="brand">
+      <img src="/assets/civicsetu-brand.png" alt="CivicSetu logo">
+      <span class="wordmark">CIVIC<span>सेतु</span></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How It Works</a>
+      <a href="/about">About</a>
+    </nav>
+
+    <div class="flex items-center gap-sm">
+      <button class="btn btn-ghost btn-sm hide-sm" data-auth="admin"><i data-lucide="shield-user"></i> Admin</button>
+      <button class="btn btn-outline btn-sm btn-pill" data-auth="signin">Log In</button>
+      <button class="btn btn-gradient btn-sm btn-pill" data-auth="signup">Join Now</button>
+    </div>
+  </header>
+
+  <main class="landing-main">
+
+    <!-- ============ Live platform stats ============ -->
+    <section class="impact-strip stagger" id="impact-stats">
+      <div class="impact-card" style="--accent-color:#34d399">
+        <span class="impact-icon"><i data-lucide="circle-check"></i></span>
+        <div><p class="impact-label">Civic Actions</p><p class="impact-value" data-stat="civicActions">0</p></div>
+      </div>
+      <div class="impact-card" style="--accent-color:#60a5fa">
+        <span class="impact-icon"><i data-lucide="users"></i></span>
+        <div><p class="impact-label">Active Citizens</p><p class="impact-value" data-stat="activeCitizens">0</p></div>
+      </div>
+      <div class="impact-card" style="--accent-color:#4ade80">
+        <span class="impact-icon"><i data-lucide="tree-pine"></i></span>
+        <div><p class="impact-label">Trees Planted</p><p class="impact-value" data-stat="treesPlanted">0</p></div>
+      </div>
+      <div class="impact-card" style="--accent-color:#fbbf24">
+        <span class="impact-icon"><i data-lucide="coins"></i></span>
+        <div><p class="impact-label">Credits Redeemed</p><p class="impact-value" data-stat="creditsRedeemed">0</p></div>
+      </div>
+    </section>
+
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+      <div class="hero-copy animate-fade-up">
+        <span class="pill-badge"><span class="live-dot"></span> Built for Bharat</span>
+        <h1 class="hero-title">
+          Turn Civic Action Into <span class="text-gradient">Verified Impact</span><span class="text-primary">.</span>
+        </h1>
+        <p class="hero-sub">AI-verified cleanups. Earn credits. Redeem for real trees through NGO partners.</p>
+
+        <div class="hero-actions">
+          <button class="btn btn-gradient btn-lg btn-pill" data-auth="signup">
+            Start Contributing <i data-lucide="arrow-right"></i>
+          </button>
+          <button class="btn btn-soft btn-lg btn-pill" data-auth="signin">I have an account</button>
+        </div>
+
+        <ul class="hero-checks">
+          <li><i data-lucide="circle-check"></i> Gemini Vision Verified</li>
+          <li><i data-lucide="shield-check"></i> EXIF &amp; GPS Anchored</li>
+          <li><i data-lucide="zap"></i> Real-Time Scoring</li>
+        </ul>
+      </div>
+
+      <!-- "Ready to begin" panel -->
+      <div class="begin-panel animate-slide-right">
+        <div class="begin-accent"></div>
+        <span class="icon-tile lg brand animate-float"><i data-lucide="sprout"></i></span>
+        <p class="eyebrow mt-md">Ready to begin</p>
+        <h2 class="begin-title">Sign in to start contributing.</h2>
+        <p class="muted mb-lg">Join thousands of citizens earning verified impact credits across India.</p>
+        <div class="flex-col gap-sm">
+          <button class="btn btn-gradient btn-lg btn-block" data-auth="signup">
+            <i data-lucide="sprout"></i> Create Free Account <i data-lucide="arrow-right"></i>
+          </button>
+          <button class="btn btn-soft btn-lg btn-block" data-auth="signin">Log In</button>
+          <button class="btn btn-ghost btn-block" data-auth="admin"><i data-lucide="shield-user"></i> Admin Portal</button>
+        </div>
+        <p class="begin-foot"><i data-lucide="sparkles"></i> Verified by Gemini Vision <span class="live-dot"></span> Live</p>
+      </div>
+    </section>
+
+    <!-- ============ Before → after ("Watch Bharat heal") ============ -->
+    <section class="heal reveal" id="how">
+      <div>
+        <span class="pill-badge green"><span class="dot"></span> Live Transformation</span>
+        <h2 class="section-heading">Watch Bharat heal, <span class="text-primary">one civic action at a time.</span></h2>
+        <p class="muted mt-md">
+          Every verified cleanup, every planted tree, every reported issue helps shift the
+          dial — from scorched brown to lush green. CivicSetu makes that journey visible.
+        </p>
+        <div class="heal-legend">
+          <span><i class="dot brown"></i> Polluted today</span>
+          <span class="text-secondary">→</span>
+          <span><i class="dot green"></i> Healed with you</span>
+        </div>
+      </div>
+
+      <!-- Simple illustration: two panels + a progress bar that fills when visible -->
+      <div class="heal-visual">
+        <div class="heal-panel before">
+          <i data-lucide="factory"></i><i data-lucide="trash-2"></i><i data-lucide="cloud-fog"></i>
+          <p>Polluted today</p>
+        </div>
+        <div class="heal-arrow"><i data-lucide="arrow-right"></i></div>
+        <div class="heal-panel after">
+          <i data-lucide="tree-pine"></i><i data-lucide="trees"></i><i data-lucide="sun"></i>
+          <p>Healed with you</p>
+        </div>
+        <div class="heal-progress"><span></span></div>
+      </div>
+    </section>
+
+    <!-- ============ Platform pillars ============ -->
+    <section class="platform" id="features">
+      <div class="platform-intro reveal">
+        <p class="eyebrow eyebrow-bar">Platform</p>
+        <h2 class="section-heading">Engineered for verifiable civic action.</h2>
+        <p class="muted mt-md">
+          CivicSetu pairs computer vision, metadata anchoring, and a verified NGO network into a
+          single auditable trail — from sighting to tree.
+        </p>
+        <div class="process" id="process-steps"></div>
+      </div>
+
+      <div class="pillars" id="pillars"></div>
+    </section>
+
+    <!-- ============ Call to action ============ -->
+    <section class="cta reveal">
+      <h2>Ready to bridge intent and impact?</h2>
+      <p>Create your account, capture your first cleanup, and let AI do the verification.</p>
+      <div class="cta-actions">
+        <button class="btn btn-lg btn-pill cta-primary" data-auth="signup">Create Free Account</button>
+        <button class="btn btn-lg btn-pill cta-secondary" data-auth="signin">Sign In</button>
+      </div>
+    </section>
+
+    <!-- ============ Powered by ============ -->
+    <footer class="powered reveal">
+      <span class="powered-label">Powered by</span>
+      <span>Google Gemini</span><span>Firebase</span><span>MongoDB</span><span>Cloudinary</span><span>Vercel</span>
+    </footer>
+  </main>
+
+  <!-- Auth modal content lives in a <template>; landing.js clones it into openModal() -->
+  <template id="auth-template">
+    <div class="auth-head">
+      <span class="icon-tile lg brand" id="auth-icon"><i data-lucide="sprout"></i></span>
+      <h2 id="auth-title">Welcome back</h2>
+      <p id="auth-sub">Sign in to continue your civic journey</p>
+    </div>
+
+    <div class="tabs mb-lg">
+      <button class="tab" data-tab="signin"><i data-lucide="user"></i> Sign In</button>
+      <button class="tab" data-tab="signup"><i data-lucide="sprout"></i> Sign Up</button>
+      <button class="tab" data-tab="admin"><i data-lucide="shield-user"></i> Admin</button>
+    </div>
+
+    <div class="alert alert-error mb-md" id="auth-error" hidden></div>
+
+    <form class="auth-form flex-col gap-sm" data-form="signin">
+      <label class="input-icon"><i data-lucide="mail"></i><input class="input" type="email" name="email" placeholder="you@example.com" required autocomplete="email"></label>
+      <label class="input-icon"><i data-lucide="lock"></i><input class="input" type="password" name="password" placeholder="••••••••" required autocomplete="current-password"></label>
+      <button class="btn btn-gradient btn-lg btn-block" type="submit">Sign In</button>
+    </form>
+
+    <form class="auth-form flex-col gap-sm" data-form="signup">
+      <label class="input-icon"><i data-lucide="user"></i><input class="input" type="text" name="name" placeholder="Your full name" required minlength="2" autocomplete="name"></label>
+      <label class="input-icon"><i data-lucide="mail"></i><input class="input" type="email" name="email" placeholder="you@example.com" required autocomplete="email"></label>
+      <label class="input-icon"><i data-lucide="lock"></i><input class="input" type="password" name="password" placeholder="Min 6 characters" required minlength="6" autocomplete="new-password"></label>
+      <button class="btn btn-gradient btn-lg btn-block" type="submit">Create Account</button>
+    </form>
+
+    <form class="auth-form flex-col gap-sm" data-form="admin">
+      <label class="input-icon"><i data-lucide="mail"></i><input class="input" type="email" name="email" placeholder="admin@civicsetu.in" required autocomplete="username"></label>
+      <label class="input-icon"><i data-lucide="lock"></i><input class="input" type="password" name="password" placeholder="Admin password" required autocomplete="current-password"></label>
+      <button class="btn btn-gradient btn-lg btn-block" type="submit">Access Admin Portal</button>
+    </form>
+
+    <div id="google-block">
+      <p class="divider-text my-md">Or continue with</p>
+      <button class="btn btn-soft btn-block" type="button" id="google-btn">
+        <img src="/assets/google.svg" alt="" width="16" height="16"> Continue with Google
+      </button>
+    </div>
+
+    <p class="auth-switch" id="auth-switch"></p>
+  </template>
+</body>
+</html>

@@ -4,6 +4,7 @@ const {
   getDashboardStats,
   getLeaderboard,
   getAQI,
+  getAirQuality,
   getDetailedAnalytics,
   getSubmissionsByCategory,
   getProgressTimeline,
@@ -13,6 +14,7 @@ const { protect } = require('../middleware/authMiddleware');
 
 // Public routes
 router.get('/aqi', getAQI);
+router.get('/air-quality', getAirQuality);
 router.get('/global-impact', getGlobalImpactStats);
 
 // Protected routes

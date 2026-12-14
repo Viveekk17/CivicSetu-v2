@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — CivicSetu</title>
+  <link rel="icon" type="image/png" href="/assets/civicsetu-brand.png">
+
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.91.0/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="/js/pages/dashboard.js"></script>
+</head>
+<body>
+  <aside id="sidebar" class="sidebar"></aside>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <div class="main-col">
+    <header id="header" class="header"></header>
+
+    <main id="page" class="page">
+      <div class="dashboard stagger">
+
+        <!-- Hero banner: shows full for 4 s, then collapses to a slim bar -->
+        <section class="hero-banner" id="hero-banner">
+          <button class="hero-toggle" id="hero-toggle" aria-label="Expand or collapse banner"><i data-lucide="chevron-up"></i></button>
+
+          <div class="hero-full">
+            <div>
+              <div class="flex items-center gap-sm mb-lg">
+                <span class="se-badge">से</span>
+                <div>
+                  <p class="hero-kicker">An initiative for</p>
+                  <p class="tiny bold" style="color:rgba(255,255,255,.9)">Bharat 🇮🇳 · Est. 2025</p>
+                </div>
+              </div>
+              <h1 class="hero-name">Civic<span>Setu</span></h1>
+              <p class="hero-hindi">सेतु — a bridge for change</p>
+              <p class="hero-text">
+                Connecting citizens, communities and government through verified
+                environmental action. Every photo is proof. Every credit, real impact.
+              </p>
+              <p class="hero-live"><span class="live-dot"></span> Live · community impact</p>
+            </div>
+
+            <div>
+              <div class="hero-stats" id="hero-stats"></div>
+              <p class="hero-kicker mt-lg" style="color:rgba(255,255,255,.4)">Updated just now</p>
+            </div>
+          </div>
+
+          <div class="hero-mini">
+            <div class="flex items-center gap-sm">
+              <span class="se-badge sm">से</span>
+              <strong class="hero-mini-name">Civic<span>Setu</span></strong>
+              <span class="hero-divider"></span>
+              <span class="hero-kicker hide-sm" style="color:rgba(255,255,255,.5)">Bridge for change</span>
+            </div>
+            <div class="flex items-center gap-md">
+              <span class="live-dot"></span>
+              <span class="hero-mini-stats hide-md" id="hero-mini-stats"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Welcome + balance -->
+        <section class="card card-pad welcome">
+          <div>
+            <p class="eyebrow" data-i18n="dash_welcome">Welcome back</p>
+            <h2 class="welcome-name" id="welcome-name">Citizen</h2>
+            <p class="muted small mt-sm" style="max-width:440px">
+              Continue your civic journey. Every photo, report, and tree counts toward a cleaner India.
+            </p>
+            <div class="flex wrap gap-sm mt-lg">
+              <a href="/upload" class="btn btn-primary"><i data-lucide="camera"></i> Upload cleanup</a>
+              <a href="/report-issue" class="btn btn-outline"><i data-lucide="megaphone"></i> Report issue</a>
+            </div>
+          </div>
+
+          <div class="balance-card">
+            <div class="flex items-center justify-between">
+              <span class="balance-label">Credit balance</span>
+              <span class="balance-icon"><i data-lucide="coins"></i></span>
+            </div>
+            <p><span class="balance-value" id="balance">0</span> <span class="tiny" style="opacity:.8">credits</span></p>
+            <a href="/redeem" class="balance-link">Redeem for trees <i data-lucide="arrow-right"></i></a>
+          </div>
+        </section>
+
+        <!-- Personal impact stats -->
+        <section class="grid-4" id="stats"></section>
+
+        <!-- Live widgets -->
+        <section class="grid-3 widgets">
+          <div class="card card-pad aqi-card" id="aqi-widget"></div>
+          <div class="card card-pad flex-col" id="activity"></div>
+          <div class="card card-pad flex-col" id="leaderboard"></div>
+        </section>
+
+        <!-- Official portals -->
+        <section class="card card-pad-sm portals">
+          <p class="eyebrow mb-md">Official Portals</p>
+          <div class="grid-3" style="gap:.5rem">
+            <a class="portal" href="https://swachhbharatmission.gov.in/" target="_blank" rel="noopener noreferrer">
+              <span class="icon-tile sm"><i data-lucide="recycle"></i></span>
+              <span class="grow"><strong>Swachh Bharat Mission</strong><small>Government of India</small></span>
+              <i data-lucide="external-link" class="portal-ext"></i>
+            </a>
+            <a class="portal" href="https://ngodarpan.gov.in/" target="_blank" rel="noopener noreferrer">
+              <span class="icon-tile sm"><i data-lucide="recycle"></i></span>
+              <span class="grow"><strong>NGO Darpan Portal</strong><small>Directory of NGOs</small></span>
+              <i data-lucide="external-link" class="portal-ext"></i>
+            </a>
+            <a class="portal" href="https://mohua.gov.in/" target="_blank" rel="noopener noreferrer">
+              <span class="icon-tile sm"><i data-lucide="recycle"></i></span>
+              <span class="grow"><strong>MoHUA</strong><small>Urban Affairs &amp; Subsidies</small></span>
+              <i data-lucide="external-link" class="portal-ext"></i>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

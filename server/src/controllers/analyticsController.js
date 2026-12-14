@@ -1,3 +1,4 @@
+const axios = require('axios');
 const User = require('../models/User');
 const Submission = require('../models/Submission');
 const Transaction = require('../models/Transaction');
@@ -114,6 +115,35 @@ exports.getAQI = asyncHandler(async (req, res) => {
       lastUpdated: new Date(),
     },
   });
+});
+
+// @desc    Live air pollution for a location (proxy to OpenWeatherMap so the
+//          API key never reaches the browser)
+// @route   GET /api/analytics/air-quality?lat=&lon=
+// @access  Public
+exports.getAirQuality = asyncHandler(async (req, res) => {
+  const lat = parseFloat(req.query.lat);
+  const lon = parseFloat(req.query.lon);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+    return res.status(400).json({ success: false, message: 'lat and lon are required' });
+  }
+  if (!process.env.OPENWEATHER_API_KEY) {
+    return res.status(503).json({ success: false, message: 'Air quality service is not configured' });
+  }
+
+  try {
+    const { data } = await axios.get('https://api.openweathermap.org/data/2.5/air_pollution', {
+      params: { lat, lon, appid: process.env.OPENWEATHER_API_KEY },
+      timeout: 10000,
+    });
+    const reading = data?.list?.[0];
+    if (!reading) {
+      return res.status(404).json({ success: false, message: 'No air quality data for this location' });
+    }
+    res.json({ success: true, data: { components: reading.components, measuredAt: new Date(reading.dt * 1000) } });
+  } catch (err) {
+    res.status(502).json({ success: false, message: 'Could not reach the air quality service' });
+  }
 });
 
 /** Start date + $group key for each analytics period. */
