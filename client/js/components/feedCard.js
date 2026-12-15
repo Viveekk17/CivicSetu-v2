@@ -175,8 +175,12 @@ async function deletePost(card, post, onDeleted) {
     await api.delete(`/posts/${post._id}`);
     postsById.delete(post._id);
     card.classList.add('removing');
-    setTimeout(() => { card.remove(); onDeleted?.(); }, 250);
-    notify({ type: 'success', title: 'Post deleted', message: 'Your post was removed from the feed.' });
+    setTimeout(() => { card.remove(); onDeleted?.(post._id); }, 250);
+    if (String(post.user?._id) === me()) {
+      notify({ type: 'success', title: 'Post deleted', message: 'Your post was removed from the feed.' });
+    } else {
+      toast('Post removed from the feed', 'success'); // an admin moderating someone else's post
+    }
   } catch (err) {
     toast(err.message, 'error');
   }
