@@ -405,8 +405,18 @@ exports.deleteUser = asyncHandler(async (req, res) => {
 exports.getCommunities = asyncHandler(async (req, res) => {
   const communities = await Community.find()
     .populate('creator', 'name email')
-    .sort({ 'stats.totalPollutionSaved': -1 });
-  res.json({ success: true, count: communities.length, data: communities });
+    .populate('members', 'impact');
+
+  // Totals come from the members' own impact (the stored stats field is never updated)
+  const data = communities
+    .map((c) => ({
+      ...c.toObject(),
+      members: c.members.map((m) => m._id),
+      totalPollutionSaved: c.members.reduce((sum, m) => sum + (m.impact?.pollutionSaved || 0), 0),
+      totalTreesPlanted: c.members.reduce((sum, m) => sum + (m.impact?.treesPlanted || 0), 0),
+    }))
+    .sort((a, b) => b.totalPollutionSaved - a.totalPollutionSaved);
+  res.json({ success: true, count: data.length, data });
 });
 
 // @desc    Mark / unmark a community as a verified NGO

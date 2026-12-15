@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Communities &amp; NGOs — CivicSetu Admin</title>
+  <link rel="icon" type="image/png" href="/assets/civicsetu-brand.png">
+
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/admin.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.91.0/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="/js/pages/admin/communities.js"></script>
+</head>
+<body>
+  <aside id="sidebar" class="sidebar"></aside>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <div class="main-col">
+    <header id="header" class="header"></header>
+
+    <main id="page" class="page">
+      <div class="page-head animate-fade-up">
+        <div>
+          <p class="eyebrow">Community</p>
+          <h1 class="page-title">Communities &amp; NGOs</h1>
+          <p class="page-subtitle">Every group on the platform. Mark trusted organisations as verified NGOs so citizens find them on the NGOs page.</p>
+        </div>
+      </div>
+
+      <section class="a-kpis" id="kpis"></section>
+
+      <section class="card table-card animate-fade-up mt-lg">
+        <div class="card-header" style="flex-wrap:wrap">
+          <div class="chip-row" id="type-chips">
+            <button class="chip active" data-type="all">All</button>
+            <button class="chip" data-type="ngo">Verified NGOs</button>
+            <button class="chip" data-type="community">Communities</button>
+          </div>
+          <div class="flex gap-sm grow" style="justify-content:flex-end">
+            <label class="input-icon" style="min-width:240px"><i data-lucide="search"></i><input class="input" id="search" placeholder="Name or creator"></label>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>#</th><th>Name</th><th>Creator</th><th class="text-right">Members</th><th class="text-right">Waste cleaned</th><th class="text-right">Trees</th><th>Created</th><th class="text-right">Actions</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="pager-row"><span id="shown"></span><span class="tiny">Ranked by waste cleaned by members</span></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
