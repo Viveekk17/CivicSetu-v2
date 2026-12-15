@@ -444,8 +444,9 @@ exports.getAnalytics = asyncHandler(async (req, res) => {
   res.json({ success: true, data: { reportsByCategory, submissionTrends, userGrowth } });
 });
 
-// @desc    Change the credits of an already-approved submission
+// @desc    Change the per-person credits of an already-verified submission
 // @route   PATCH /api/admin/submissions/:id/credits   body: { creditsAwarded }
+// Every participant who was paid gets the same correction.
 exports.updateSubmissionCredits = asyncHandler(async (req, res) => {
   const newCredits = parseInt(req.body.creditsAwarded, 10);
   if (!Number.isFinite(newCredits) || newCredits < 0) {
@@ -456,34 +457,30 @@ exports.updateSubmissionCredits = asyncHandler(async (req, res) => {
   if (!submission) {
     return res.status(404).json({ success: false, message: 'Submission not found' });
   }
+  if (submission.status !== 'verified') {
+    return res.status(400).json({ success: false, message: 'Only verified submissions can have their credits changed' });
+  }
 
-  const oldCredits = submission.creditsAwarded || 0;
-  const difference = newCredits - oldCredits;
+  const oldCredits = submission.perPersonCreditsAwarded || submission.creditsAwarded || 0;
+
+  // One "earned" transaction exists per paid participant
+  const payments = await Transaction.find({ 'metadata.submissionId': submission._id, type: 'earned' });
+  await Promise.all(payments.map(async (tx) => {
+    const difference = newCredits - tx.amount;
+    if (difference === 0) return;
+    await User.findByIdAndUpdate(tx.user, { $inc: { credits: difference } });
+    tx.amount = newCredits;
+    await tx.save();
+  }));
 
   submission.creditsAwarded = newCredits;
   submission.perPersonCreditsAwarded = newCredits;
   await submission.save();
 
-  await User.findByIdAndUpdate(submission.user, { $inc: { credits: difference } });
-
-  const tx = await Transaction.findOne({ user: submission.user, 'metadata.submissionId': submission._id, type: 'earned' });
-  if (tx) {
-    tx.amount = newCredits;
-    await tx.save();
-  } else {
-    await Transaction.create({
-      user: submission.user,
-      type: 'earned',
-      amount: newCredits,
-      description: `Credits from ${submission.ticketId || submission.type} submission`,
-      metadata: { submissionId: submission._id, ticketId: submission.ticketId },
-    });
-  }
-
   res.json({
     success: true,
     message: 'Credits updated successfully',
-    data: { oldCredits, newCredits, difference },
+    data: { oldCredits, newCredits, difference: newCredits - oldCredits, participants: payments.length },
   });
 });
 
