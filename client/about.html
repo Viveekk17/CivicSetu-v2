@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — CivicSetu</title>
+  <link rel="icon" type="image/png" href="/assets/civicsetu-brand.png">
+
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/about.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.91.0/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="/js/pages/about.js"></script>
+</head>
+<body>
+  <aside id="sidebar" class="sidebar"></aside>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <div class="main-col">
+    <header id="header" class="header"></header>
+
+    <main id="page" class="page">
+      <!-- Hero -->
+      <section class="card hub-hero about-hero animate-fade-up">
+        <div>
+          <p class="eyebrow">About CivicSetu</p>
+          <h1>India's AI-powered civic <span>participation platform</span></h1>
+          <p class="sub">CivicSetu (सेतु = Bridge) connects motivated citizens with the civic systems, NGOs and local governments that need their participation. Every cleanup is verified by AI, rewarded with credits, and tracked end-to-end.</p>
+          <div class="flex gap-sm mt-md" style="flex-wrap:wrap">
+            <a class="btn btn-primary" href="/upload">Start contributing <i data-lucide="arrow-right"></i></a>
+            <a class="btn btn-outline" href="/community">Join a community <i data-lucide="users"></i></a>
+          </div>
+        </div>
+        <div class="hub-stats built-for">
+          <p class="hub-kicker">Built for</p>
+          <strong>Bharat</strong>
+          <p>स्वच्छ भारत अपना भारत</p>
+        </div>
+      </section>
+
+      <!-- Live numbers -->
+      <section class="mt-lg">
+        <div class="section-head"><p class="eyebrow">Impact in numbers</p><h2>Live platform metrics</h2></div>
+        <div class="grid-4 stagger" id="stats"></div>
+      </section>
+
+      <!-- Problem + solution -->
+      <section class="grid-2 mt-lg">
+        <div class="card card-pad problem reveal">
+          <div class="section-head"><p class="eyebrow">The problem</p><h2>Why CivicSetu exists</h2></div>
+          <p>India generates <strong>62 million tonnes of municipal waste per year</strong> — yet less than 60% is collected and only 15% processed.</p>
+          <p>The missing element is <strong>citizen participation at scale</strong>. Millions are willing to act, but have no incentive, no verification, and no way to prove their contribution.</p>
+          <p>CivicSetu solves this by creating a <strong>trust layer</strong> between citizens and civic systems — using AI verification, credit accounting, and NGO partnerships.</p>
+        </div>
+        <div class="card card-pad reveal">
+          <div class="section-head"><p class="eyebrow">The solution</p><h2>How CivicSetu works</h2></div>
+          <div class="solution-item"><span class="icon-tile sm info"><i data-lucide="brain"></i></span><div><strong class="small">AI-Verified Impact</strong><p>Every upload is checked by AI — fakes and duplicates are rejected and the environmental impact is measured.</p></div></div>
+          <div class="solution-item"><span class="icon-tile sm warning"><i data-lucide="coins"></i></span><div><strong class="small">Gamified Credits</strong><p>Verifiable credits reward repeat participation. Group drives are rewarded for working together.</p></div></div>
+          <div class="solution-item"><span class="icon-tile sm danger"><i data-lucide="hand-heart"></i></span><div><strong class="small">NGO Bridge</strong><p>Credits turn into real trees planted by verified NGO partners, tracked from request to planting.</p></div></div>
+          <div class="solution-item"><span class="icon-tile sm purple"><i data-lucide="network"></i></span><div><strong class="small">Community Ecosystem</strong><p>Hyperlocal communities connect neighbours, RWAs and eco-clubs for organised drives.</p></div></div>
+        </div>
+      </section>
+
+      <!-- Workflow -->
+      <section class="mt-lg">
+        <div class="section-head"><p class="eyebrow">End-to-end journey</p><h2>The complete CivicSetu workflow</h2></div>
+        <div class="workflow-grid">
+          <article class="card flow-card reveal" style="--c:#14248a; --i:0">
+            <span class="num">01</span>
+            <span class="icon-tile"><i data-lucide="user-plus"></i></span>
+            <h3>Register &amp; Verify</h3>
+            <p>Create your account with email/password or Google through Firebase. The server checks the Firebase token and issues a JWT session for API requests.</p>
+          </article>
+          <article class="card flow-card reveal" style="--c:#ec4899; --i:1">
+            <span class="num">02</span>
+            <span class="icon-tile"><i data-lucide="camera"></i></span>
+            <h3>Capture Before Photo</h3>
+            <p>Use the in-app camera to photograph the area before cleanup. GPS co-ordinates are tagged automatically. Save it as a draft and come back later.</p>
+          </article>
+          <article class="card flow-card reveal" style="--c:#f59e0b; --i:2">
+            <span class="num">03</span>
+            <span class="icon-tile"><i data-lucide="recycle"></i></span>
+            <h3>Perform the Cleanup</h3>
+            <p>Collect garbage, clean a waterbody, plant trees or segregate waste. Tag friends, a community or an NGO for group drives.</p>
+          </article>
+          <article class="card flow-card reveal" style="--c:#998fc7; --i:3">
+            <span class="num">04</span>
+            <span class="icon-tile"><i data-lucide="circle-check"></i></span>
+            <h3>Capture After &amp; Submit</h3>
+            <p>Photograph the same spot after cleanup. An MD5 hash of each image is checked so the same photo can never be submitted twice.</p>
+          </article>
+          <article class="card flow-card reveal" style="--c:#6366f1; --i:0">
+            <span class="num">05</span>
+            <span class="icon-tile"><i data-lucide="brain"></i></span>
+            <h3>AI Verification</h3>
+            <p>Gemini Vision compares the photo pair, Sightengine flags AI-generated images and a YOLOv8 model estimates the waste weight — all in seconds.</p>
+          </article>
+          <article class="card flow-card reveal" style="--c:#16a34a; --i:1">
+            <span class="num">06</span>
+            <span class="icon-tile"><i data-lucide="shield-check"></i></span>
+            <h3>Admin Review &amp; Credits</h3>
+            <p>An admin confirms the AI result and the credits land in your wallet. Cleanups over 20 kg need a community tag; over 50 kg need a verified NGO.</p>
+          </article>
+          <article class="card flow-card reveal" style="--c:#14248a; --i:2">
+            <span class="num">07</span>
+            <span class="icon-tile"><i data-lucide="newspaper"></i></span>
+            <h3>Share to Public Feed</h3>
+            <p>Publish your cleanup to the Public Feed with a caption so your ward and colony can see your impact.</p>
+          </article>
+          <article class="card flow-card reveal" style="--c:#ec4899; --i:3">
+            <span class="num">08</span>
+            <span class="icon-tile"><i data-lucide="gift"></i></span>
+            <h3>Redeem Rewards</h3>
+            <p>Spend credits on trees, transport passes, utility offsets, goodies and recognition. Trees are planted by partner NGOs.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- How-to guides (tabs filled by about.js) -->
+      <section class="card card-pad mt-lg reveal">
+        <div class="section-head"><p class="eyebrow">Step-by-step guides</p><h2>How to use CivicSetu</h2></div>
+        <div class="chip-row" id="howto-tabs"></div>
+        <ol class="howto-steps" id="howto-steps"></ol>
+      </section>
+
+      <!-- Tech stack -->
+      <section class="card card-pad mt-lg reveal">
+        <div class="section-head"><p class="eyebrow">Technology</p><h2>Built with</h2></div>
+        <div class="stack-chips">
+          <span class="stack-chip" style="--c:#e34f26"><i data-lucide="code"></i> HTML5 + CSS3</span>
+          <span class="stack-chip" style="--c:#d4a017"><i data-lucide="braces"></i> Vanilla JavaScript</span>
+          <span class="stack-chip" style="--c:#68a063"><i data-lucide="server"></i> Node.js + Express</span>
+          <span class="stack-chip" style="--c:#4db33d"><i data-lucide="database"></i> MongoDB + Mongoose</span>
+          <span class="stack-chip" style="--c:#ff9800"><i data-lucide="lock"></i> Firebase Auth</span>
+          <span class="stack-chip" style="--c:#998fc7"><i data-lucide="sparkles"></i> Gemini AI</span>
+          <span class="stack-chip" style="--c:#6366f1"><i data-lucide="scan-eye"></i> YOLOv8 (Python)</span>
+          <span class="stack-chip" style="--c:#0ea5e9"><i data-lucide="shield-check"></i> Sightengine</span>
+          <span class="stack-chip" style="--c:#3448c5"><i data-lucide="cloud-upload"></i> Cloudinary</span>
+          <span class="stack-chip" style="--c:#ff6384"><i data-lucide="chart-column"></i> Chart.js</span>
+          <span class="stack-chip" style="--c:#e11d48"><i data-lucide="fingerprint"></i> SparkMD5</span>
+          <span class="stack-chip" style="--c:#14248a"><i data-lucide="mail"></i> Nodemailer</span>
+        </div>
+        <div class="grid-3 mt-lg">
+          <div>
+            <strong class="small">Frontend</strong>
+            <ul class="arch-list">
+              <li><i data-lucide="check"></i> One HTML page per screen, shared CSS</li>
+              <li><i data-lucide="check"></i> ES modules, no framework or build step</li>
+              <li><i data-lucide="check"></i> Camera + Geolocation APIs</li>
+              <li><i data-lucide="check"></i> SparkMD5 client-side hashing</li>
+              <li><i data-lucide="check"></i> fetch wrapper that adds the JWT</li>
+            </ul>
+          </div>
+          <div>
+            <strong class="small">Backend</strong>
+            <ul class="arch-list">
+              <li><i data-lucide="check"></i> Express REST API with JWT auth</li>
+              <li><i data-lucide="check"></i> Firebase Admin token verification</li>
+              <li><i data-lucide="check"></i> Multer + Cloudinary uploads</li>
+              <li><i data-lucide="check"></i> Scheduled jobs with node-cron</li>
+              <li><i data-lucide="check"></i> Admin-only review and NGO routes</li>
+            </ul>
+          </div>
+          <div>
+            <strong class="small">Data &amp; AI</strong>
+            <ul class="arch-list">
+              <li><i data-lucide="check"></i> MongoDB with Mongoose models</li>
+              <li><i data-lucide="check"></i> Gemini 2.5 Flash vision checks</li>
+              <li><i data-lucide="check"></i> FastAPI + YOLOv8 weight estimate</li>
+              <li><i data-lucide="check"></i> Reverse geocoding for locations</li>
+              <li><i data-lucide="check"></i> Live air-quality readings</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="card card-pad mt-lg faq reveal">
+        <div class="section-head"><p class="eyebrow">Frequently asked questions</p><h2>Good to know</h2></div>
+        <details>
+          <summary>How does the AI know my cleanup is real? <i data-lucide="chevron-down"></i></summary>
+          <p>Gemini Vision compares your Before and After photos and looks for a real, measurable change in waste and cleanliness. Sightengine flags AI-generated images, and an MD5 hash of every photo is checked against the database so the same picture can't be submitted twice. An admin reviews the result before credits are added.</p>
+        </details>
+        <details>
+          <summary>How are credits calculated? <i data-lucide="chevron-down"></i></summary>
+          <p>Every kilogram is worth 10 base credits, multiplied by the waste type (from 0.8× for organic to 2× for hazardous), the type of drive and how critical the area is. Group cleanups split the total between participants, and each person's share is capped per cleanup.</p>
+        </details>
+        <details>
+          <summary>What happens after I redeem trees? <i data-lucide="chevron-down"></i></summary>
+          <p>Your tree planting request goes to a verified partner NGO through the Admin Portal. Track its status from the trees menu in the header: Pending → Sent → Planting in progress → Completed.</p>
+        </details>
+        <details>
+          <summary>Is my location data stored? <i data-lucide="chevron-down"></i></summary>
+          <p>GPS co-ordinates are stored with each submission to show where the cleanup happened. They are used only for civic mapping and are never sold or shared.</p>
+        </details>
+        <details>
+          <summary>Can I use the app offline? <i data-lucide="chevron-down"></i></summary>
+          <p>Partly. You can save a Before photo as a draft, which is kept in your browser. AI verification and credits need an internet connection; the draft stays safe until you reconnect.</p>
+        </details>
+        <details>
+          <summary>What counts as a valid civic action? <i data-lucide="chevron-down"></i></summary>
+          <p>Any verifiable environmental or sanitation activity: garbage pickup, waterbody cleaning, waste segregation, tree plantation or community beautification. The AI must see a clear positive change between the two photos.</p>
+        </details>
+      </section>
+
+      <!-- CTA -->
+      <section class="about-cta mt-lg reveal">
+        <p class="eyebrow" style="color:rgba(255,255,255,.7)">Join the movement</p>
+        <h2>Ready to build a cleaner Bharat?</h2>
+        <p>Join citizens making verified, rewarded civic impact — one cleanup at a time.</p>
+        <div class="flex gap-sm mt-lg" style="justify-content:center;flex-wrap:wrap">
+          <a class="btn btn-light" href="/upload">Get started <i data-lucide="arrow-right"></i></a>
+          <a class="btn btn-line" href="/report-issue">Report an issue <i data-lucide="circle-alert"></i></a>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

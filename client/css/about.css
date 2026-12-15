@@ -1,0 +1,86 @@
+/* ==========================================================
+   about.css — About page
+   ========================================================== */
+
+.about-hero h1 span { color: var(--primary); }
+.built-for { text-align: center; }
+.built-for strong { display: block; margin-top: 0.4rem; font-size: 2rem; line-height: 1; }
+.built-for p:last-child { margin-top: 0.75rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; opacity: 0.9; }
+
+.section-head { margin-bottom: 1rem; }
+.section-head h2 { font-size: 1.25rem; font-weight: 800; margin-top: 0.2rem; }
+
+.problem > p { font-size: 0.875rem; line-height: 1.7; color: var(--text-secondary); }
+.problem > p + p { margin-top: 0.75rem; }
+.problem strong { color: var(--text-primary); }
+
+.solution-item { display: flex; gap: 0.75rem; }
+.solution-item + .solution-item { margin-top: 0.9rem; }
+.solution-item p { font-size: 0.78rem; line-height: 1.55; color: var(--text-secondary); }
+
+/* Workflow: 8 numbered cards */
+.workflow-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+@media (max-width: 1100px) { .workflow-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .workflow-grid { grid-template-columns: 1fr; } }
+.flow-card { position: relative; padding: 1.25rem; }
+.flow-card .num { position: absolute; top: 1rem; right: 1.1rem; font-size: 1.5rem; font-weight: 900; color: var(--border-light); }
+.flow-card h3 { margin: 0.75rem 0 0.35rem; font-size: 0.95rem; }
+.flow-card p { font-size: 0.78rem; line-height: 1.55; color: var(--text-secondary); }
+.flow-card .icon-tile { background: color-mix(in srgb, var(--c) 12%, white); color: var(--c); }
+
+/* How-to guide: tabs + numbered steps */
+.howto-steps { counter-reset: step; display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1rem; }
+.howto-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-body);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  animation: slideInLeft 0.3s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+.howto-steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #fff;
+  background: var(--c, var(--primary));
+}
+.howto-steps svg { width: 16px; height: 16px; margin-top: 3px; flex-shrink: 0; color: var(--c, var(--primary)); }
+
+/* Tech stack */
+.stack-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.stack-chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.85rem; border-radius: var(--radius-full); font-size: 0.78rem; font-weight: 600; background: #fff; border: 1px solid var(--border-light); transition: border-color var(--fast), transform var(--fast); }
+.stack-chip:hover { border-color: var(--c); transform: translateY(-2px); }
+.stack-chip svg { width: 14px; height: 14px; color: var(--c); }
+.arch-list { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.75rem; font-size: 0.8rem; color: var(--text-secondary); }
+.arch-list li { display: flex; gap: 0.45rem; }
+.arch-list svg { width: 14px; height: 14px; color: var(--success); flex-shrink: 0; margin-top: 2px; }
+
+/* FAQ uses the native <details> element: open/close needs no JavaScript */
+.faq details { border: 1px solid var(--border-light); border-radius: var(--radius-md); background: #fff; transition: border-color var(--fast); }
+.faq details + details { margin-top: 0.6rem; }
+.faq details[open] { border-color: var(--primary); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 1.1rem; font-size: 0.875rem; font-weight: 700; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { width: 16px; height: 16px; flex-shrink: 0; transition: transform var(--normal); }
+.faq details[open] summary svg { transform: rotate(180deg); }
+.faq details p { padding: 0 1.1rem 1rem; font-size: 0.82rem; line-height: 1.65; color: var(--text-secondary); animation: fadeIn 0.25s ease; }
+
+.about-cta { padding: 2.5rem 1.5rem; border-radius: var(--radius-xl); text-align: center; color: #fff; background: var(--gradient-hero); }
+.about-cta h2 { font-size: clamp(1.3rem, 3vw, 1.9rem); font-weight: 800; }
+.about-cta p { margin: 0.75rem auto 0; max-width: 520px; font-size: 0.875rem; opacity: 0.85; }
+.about-cta .btn-light { color: var(--primary); background: #fff; border-color: #fff; }
+.about-cta .btn-line { color: #fff; background: transparent; border-color: rgba(255, 255, 255, 0.5); }
+.about-cta .btn-line:hover { background: rgba(255, 255, 255, 0.1); }
