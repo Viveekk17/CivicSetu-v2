@@ -48,6 +48,11 @@ exports.updateRedemptionStatus = asyncHandler(async (req, res) => {
   }
 
   const previous = redemption.status;
+  // Requests only move forward (pending → sent → planting → completed),
+  // so a completed request can never add its trees to the profile twice.
+  if (STATUSES.indexOf(status) <= STATUSES.indexOf(previous)) {
+    return res.status(400).json({ success: false, message: `This request is already ${previous.replace(/_/g, ' ')}` });
+  }
   redemption.status = status;
   redemption.statusHistory.push({ status, updatedBy: req.user._id, notes: notes || '' });
   if (notes) redemption.adminNotes = notes;
