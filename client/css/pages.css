@@ -149,3 +149,36 @@
 .tx-row .amount { font-size: 1rem; }
 .tx-ticket { font-family: ui-monospace, monospace; font-size: 0.68rem; font-weight: 700; padding: 0.1rem 0.45rem; border-radius: var(--radius-sm); background: var(--primary-lighter); color: var(--primary); }
 .tx-ticket:hover { text-decoration: underline; }
+
+/* ---------- Profile ---------- */
+.avatar-edit { position: relative; flex-shrink: 0; }
+.avatar-edit .avatar { width: 88px; height: 88px; border: 3px solid #fff; box-shadow: var(--shadow-md); }
+.avatar-edit button {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: var(--primary);
+  border: 2px solid #fff;
+  transition: transform var(--fast);
+}
+.avatar-edit button:hover { transform: scale(1.1); }
+.avatar-edit button svg { width: 14px; height: 14px; }
+.avatar-edit.loading .avatar { opacity: 0.4; }
+
+.rank-bar { height: 6px; margin-top: 0.5rem; border-radius: 3px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
+.rank-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: #fcd34d; transition: width 1s var(--ease-out); }
+
+.badge-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.achievement { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 0.85rem 0.5rem; border-radius: var(--radius-md); text-align: center; font-size: 0.72rem; font-weight: 700; color: var(--ach); background: color-mix(in srgb, var(--ach) 9%, white); border: 1px solid color-mix(in srgb, var(--ach) 22%, white); }
+.achievement svg { width: 20px; height: 20px; }
+.achievement small { font-weight: 500; color: var(--text-tertiary); }
+.achievement.locked { --ach: #94a3b8; opacity: 0.7; }
+
+.input:disabled { background: #f8fafc; color: var(--text-secondary); cursor: not-allowed; }

@@ -137,6 +137,17 @@ export async function adminLogin(email, password) {
 }
 
 /** Change password (only for email/password Firebase accounts). */
+/** True when the signed-in Firebase account uses email + password (not only Google). */
+export async function hasPasswordLogin() {
+  try {
+    const { auth } = await getFirebase();
+    await auth.authStateReady();
+    return Boolean(auth.currentUser?.providerData.some((p) => p.providerId === 'password'));
+  } catch {
+    return false;
+  }
+}
+
 export async function changePassword(currentPassword, newPassword) {
   const { auth, fb } = await getFirebase();
   // After a page reload Firebase restores the signed-in user asynchronously

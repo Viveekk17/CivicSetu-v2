@@ -144,12 +144,17 @@ function renderHeader() {
     </div>`);
 }
 
+/** Ranks by credits, lowest first. Also used by the Profile page. */
+export const RANKS = [
+  { min: 0, name: 'Civic Beginner' },
+  { min: 1000, name: 'Civic Warrior' },
+  { min: 5000, name: 'Civic Hero' },
+  { min: 10000, name: 'Civic Champion' },
+];
+
 /** Title shown under the user's name, based on credits. */
-function rankFor(credits) {
-  if (credits >= 10000) return 'Civic Champion';
-  if (credits >= 5000) return 'Civic Hero';
-  if (credits >= 1000) return 'Civic Warrior';
-  return 'Civic Beginner';
+export function rankFor(credits) {
+  return [...RANKS].reverse().find((r) => credits >= r.min).name;
 }
 
 /** Put the current user's numbers and avatar into the header. */

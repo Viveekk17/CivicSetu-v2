@@ -38,7 +38,12 @@ exports.updateProfile = asyncHandler(async (req, res) => {
 
   if (typeof name === 'string' && name.trim()) user.name = name.trim();
   if (typeof email === 'string' && email.trim()) user.email = email.trim().toLowerCase();
-  if (phoneNumber !== undefined) user.phoneNumber = phoneNumber || undefined;
+  if (phoneNumber !== undefined) {
+    if (phoneNumber && !/^\+?[0-9 ]{7,15}$/.test(String(phoneNumber).trim())) {
+      return res.status(400).json({ success: false, message: 'Please enter a valid phone number' });
+    }
+    user.phoneNumber = phoneNumber ? String(phoneNumber).trim() : undefined;
+  }
   if (typeof profilePicture === 'string' && profilePicture) user.profilePicture = profilePicture;
 
   await user.save();
