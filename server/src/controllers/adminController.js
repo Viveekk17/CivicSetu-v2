@@ -536,7 +536,11 @@ exports.updateSubmissionCredits = asyncHandler(async (req, res) => {
   await Promise.all(payments.map(async (tx) => {
     const difference = newCredits - tx.amount;
     if (difference === 0) return;
-    await User.findByIdAndUpdate(tx.user, { $inc: { credits: difference } });
+    const user = await User.findById(tx.user);
+    if (user) {
+      user.credits = Math.max(0, user.credits + difference); // never below 0 if already spent
+      await user.save();
+    }
     tx.amount = newCredits;
     await tx.save();
   }));
@@ -560,9 +564,23 @@ exports.deleteSubmission = asyncHandler(async (req, res) => {
     return res.status(404).json({ success: false, message: 'Submission not found' });
   }
 
-  // Reverse what each participant earned from this submission
+  // Reverse what each participant got from this submission: credits and (for garbage) impact.
+  // Credits already spent cannot be taken back, so a balance never goes below 0.
   const earned = await Transaction.find({ 'metadata.submissionId': submission._id, type: 'earned' });
-  await Promise.all(earned.map((tx) => User.findByIdAndUpdate(tx.user, { $inc: { credits: -tx.amount } })));
+  const weightKg = submission.weightKg || submission.weight || 0;
+  let creditsReversed = 0;
+  for (const tx of earned) {
+    const user = await User.findById(tx.user);
+    if (!user) continue;
+    const taken = Math.min(user.credits, tx.amount);
+    user.credits -= taken;
+    creditsReversed += taken;
+    if (submission.type === 'garbage' && weightKg) {
+      const kg = String(user._id) === String(submission.user) ? weightKg : weightKg / earned.length;
+      user.impact.pollutionSaved = Math.max(0, (user.impact.pollutionSaved || 0) - kg);
+    }
+    await user.save();
+  }
 
   await Transaction.deleteMany({ 'metadata.submissionId': submission._id });
   await Post.deleteMany({ submission: submission._id });
@@ -571,7 +589,7 @@ exports.deleteSubmission = asyncHandler(async (req, res) => {
   res.json({
     success: true,
     message: 'Submission deleted successfully',
-    data: { creditsReversed: earned.reduce((sum, tx) => sum + tx.amount, 0) },
+    data: { creditsReversed },
   });
 });
 
