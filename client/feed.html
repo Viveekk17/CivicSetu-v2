@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public Feed — CivicSetu</title>
+  <link rel="icon" type="image/png" href="/assets/civicsetu-brand.png">
+
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/feed.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.91.0/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="/js/pages/feed.js"></script>
+</head>
+<body>
+  <aside id="sidebar" class="sidebar"></aside>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <div class="main-col">
+    <header id="header" class="header"></header>
+
+    <main id="page" class="page">
+      <div class="page-head animate-fade-up">
+        <div>
+          <p class="eyebrow">CivicSetu</p>
+          <h1 class="page-title">Community Feed</h1>
+          <p class="page-subtitle">Cleanups shared by citizens across Bharat.</p>
+        </div>
+        <a href="/upload" class="btn btn-gradient"><i data-lucide="plus"></i> New Cleanup</a>
+      </div>
+
+      <div class="feed-layout">
+        <div>
+          <div class="feed-toolbar card card-pad-sm animate-fade-up">
+            <div class="tabs" id="feed-tabs" style="margin:0">
+              <button class="tab active" data-tab="all"><i data-lucide="globe"></i> All Posts</button>
+              <button class="tab" data-tab="mine"><i data-lucide="user"></i> My Posts</button>
+            </div>
+            <label class="input-icon grow">
+              <i data-lucide="search"></i>
+              <input class="input" id="feed-search" placeholder="Search posts, people, places…">
+            </label>
+            <div class="chip-row" id="feed-sort">
+              <button class="chip active" data-sort="recent"><i data-lucide="clock"></i> Recent</button>
+              <button class="chip" data-sort="top"><i data-lucide="heart"></i> Top</button>
+              <button class="chip" data-sort="trend"><i data-lucide="flame"></i> Trending</button>
+            </div>
+          </div>
+
+          <div class="feed-list" id="feed-list"></div>
+          <div class="text-center mt-lg" id="feed-more"></div>
+        </div>
+
+        <aside class="feed-side">
+          <div class="card card-pad-sm">
+            <p class="eyebrow mb-md flex items-center gap-xs"><i data-lucide="trophy"></i> Top Contributors</p>
+            <div id="top-contributors"></div>
+          </div>
+          <div class="card card-pad-sm">
+            <p class="eyebrow mb-md flex items-center gap-xs"><i data-lucide="hash"></i> Trending Tags</p>
+            <div class="chip-row" id="trending-tags"></div>
+          </div>
+        </aside>
+      </div>
+
+      <button class="scroll-top" id="scroll-top" aria-label="Back to top"><i data-lucide="arrow-up"></i></button>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,75 @@
+/* ==========================================================================
+   pages.css — styles shared by the smaller citizen pages
+   (submissions, tickets, transactions, report issue, profile, community…)
+   ========================================================================== */
+
+/* Search box + filter chips above a list */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; }
+.toolbar .input-icon { min-width: 240px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+/* Thumbnail in table rows */
+.thumb { width: 48px; height: 48px; border-radius: var(--radius-sm); object-fit: cover; background: var(--accent-light); flex-shrink: 0; }
+.thumb-lg { width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radius-md); object-fit: cover; background: var(--accent-light); }
+
+/* Clickable table rows */
+.table tbody tr[data-id] { cursor: pointer; }
+.table .row-title { font-weight: 600; text-transform: capitalize; }
+.table .mono, .mono { font-family: ui-monospace, monospace; font-size: 0.75rem; }
+.credit-plus { font-weight: 800; color: var(--success); font-variant-numeric: tabular-nums; }
+.credit-minus { font-weight: 800; color: #f97316; font-variant-numeric: tabular-nums; }
+
+/* On phones the table turns into stacked cards */
+@media (max-width: 700px) {
+  .table.stack thead { display: none; }
+  .table.stack, .table.stack tbody, .table.stack tr, .table.stack td { display: block; width: 100%; }
+  .table.stack tr { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-light); }
+  .table.stack td { padding: 0.2rem 0; border: none; }
+  .table.stack td[data-label]::before { content: attr(data-label) ': '; font-size: 0.7rem; font-weight: 600; color: var(--text-tertiary); }
+}
+
+/* Detail modal blocks */
+.detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+.detail-box { padding: 0.85rem 1rem; border-radius: var(--radius-md); background: var(--bg-body); border: 1px solid var(--border-light); }
+.detail-box p:first-child { display: flex; align-items: center; gap: 0.35rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-tertiary); }
+.detail-box p:last-child { margin-top: 0.25rem; font-weight: 700; word-break: break-word; }
+.detail-box svg { width: 13px; height: 13px; }
+
+/* Timeline (ticket progress) */
+.timeline { position: relative; display: flex; flex-direction: column; gap: 1rem; padding-left: 1.5rem; }
+.timeline::before { content: ''; position: absolute; left: 7px; top: 4px; bottom: 4px; width: 2px; background: var(--border-light); }
+.timeline-step { position: relative; }
+.timeline-step::before {
+  content: '';
+  position: absolute;
+  left: -1.5rem;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--border-medium);
+}
+.timeline-step.done::before { background: var(--success); border-color: var(--success); }
+.timeline-step.current::before { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 0 4px var(--accent-light); }
+.timeline-step.failed::before { background: var(--danger); border-color: var(--danger); }
+.timeline-step p:first-child { font-size: 0.85rem; font-weight: 700; }
+.timeline-step p:last-child { font-size: 0.75rem; color: var(--text-tertiary); }
+
+/* Option cards (radio-like big buttons) */
+.option-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.75rem; }
+.option-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem;
+  text-align: left;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-light);
+  background: #fff;
+  transition: border-color var(--fast), background var(--fast), transform var(--fast);
+}
+.option-card:hover { border-color: var(--border-dark); transform: translateY(-2px); }
+.option-card.active { border-color: var(--primary); background: var(--primary-lighter); }
+.option-card strong { font-size: 0.875rem; }
+.option-card small { font-size: 0.72rem; color: var(--text-tertiary); }
