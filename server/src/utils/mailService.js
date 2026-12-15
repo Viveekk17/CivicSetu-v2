@@ -277,3 +277,33 @@ exports.sendTicketConfirmationEmail = async (user, ticket) => {
 
     return await sendEmail({ to: user.email, subject, html });
 };
+
+/**
+ * Send a message written by an admin to one user.
+ * Returns { success, error } so the caller can tell the admin if it failed.
+ */
+exports.sendAdminMessageEmail = async (user, message) => {
+    if (!user.email) return { success: false, error: 'This user has no email address' };
+
+    // Keep the admin's line breaks
+    const body = esc(message).replace(/\n/g, '<br>');
+    const html = `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #eee; border-radius: 10px; overflow: hidden;">
+      <div style="background: linear-gradient(135deg, #14248a 0%, #2563eb 100%); color: white; padding: 30px 20px; text-align: center;">
+        <img src="${LOGO_URL}" alt="CivicSetu Logo" style="width: 80px; height: auto; margin-bottom: 15px;" />
+        <h1 style="margin: 0; font-size: 24px;">CIVIC सेतु</h1>
+        <p style="margin: 5px 0 0; opacity: 0.8;">A message from the CivicSetu team</p>
+      </div>
+      <div style="padding: 30px; color: #333;">
+        <h2 style="color: #1e293b;">Hello ${esc(user.name)},</h2>
+        <p style="line-height: 1.6;">${body}</p>
+        <div style="text-align: center; margin-top: 30px;">
+          <a href="${APP_URL}/dashboard" style="display: inline-block; padding: 12px 30px; background: #14248a; color: white; text-decoration: none; border-radius: 8px; font-weight: bold;">Open CivicSetu</a>
+        </div>
+        <p style="margin-top: 40px; font-size: 12px; color: #94a3b8; text-align: center;">© 2026 CivicSetu Team</p>
+      </div>
+    </div>
+  `;
+
+    return await sendEmail({ to: user.email, subject: 'A message from the CivicSetu team', html });
+};

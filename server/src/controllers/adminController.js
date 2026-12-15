@@ -5,7 +5,8 @@ const Community = require('../models/Community');
 const Transaction = require('../models/Transaction');
 const Post = require('../models/Post');
 const { calculateCredits } = require('../utils/creditCalculator');
-const { sendStatusUpdateEmail } = require('../utils/mailService');
+const TreeRedemption = require('../models/TreeRedemption');
+const { sendStatusUpdateEmail, sendAdminMessageEmail } = require('../utils/mailService');
 const { asyncHandler } = require('../utils/helpers');
 
 const NOT_ADMIN = { role: { $ne: 'admin' } };
@@ -328,18 +329,44 @@ exports.updateUserCredits = asyncHandler(async (req, res) => {
     return res.status(404).json({ success: false, message: 'User not found' });
   }
 
-  const before = user.credits;
-  user.credits = action === 'add' ? before + amount : Math.max(0, before - amount);
+  // Refuse instead of silently stopping at 0, so the ledger always matches the amount asked for
+  if (action === 'deduct' && amount > user.credits) {
+    return res.status(400).json({ success: false, message: `This user only has ${user.credits} credits` });
+  }
+
+  user.credits += action === 'add' ? amount : -amount;
   await user.save();
 
   await Transaction.create({
     user: user._id,
     type: action === 'add' ? 'earned' : 'redeemed',
-    amount: Math.abs(user.credits - before),
-    description: `Admin Adjustment: ${reason || 'Manual Update'}`,
+    amount,
+    description: `Admin Adjustment: ${String(reason || '').trim() || 'Manual Update'}`,
   });
 
   res.json({ success: true, data: user });
+});
+
+// @desc    Email a message from the admin to one user
+// @route   POST /api/admin/users/:id/notify   body: { message }
+exports.notifyUser = asyncHandler(async (req, res) => {
+  const message = String(req.body.message || '').trim();
+  if (message.length < 5) {
+    return res.status(400).json({ success: false, message: 'Please write a message (at least 5 characters)' });
+  }
+  const user = await User.findById(req.params.id);
+  if (!user) {
+    return res.status(404).json({ success: false, message: 'User not found' });
+  }
+
+  const result = await sendAdminMessageEmail(user, message);
+  if (!result.success) {
+    const reason = result.error === 'Mail not configured'
+      ? 'Email is not set up on the server (MAIL_USER / MAIL_PASS)'
+      : result.error;
+    return res.status(503).json({ success: false, message: `Could not send the email: ${reason}` });
+  }
+  res.json({ success: true, message: `Email sent to ${user.email}` });
 });
 
 // @desc    Delete a user and everything they own
@@ -359,6 +386,9 @@ exports.deleteUser = asyncHandler(async (req, res) => {
     Transaction.deleteMany({ user: id }),
     Report.deleteMany({ user: id }),
     Post.deleteMany({ user: id }),
+    // Their likes and comments on other people's posts
+    Post.updateMany({}, { $pull: { likes: id, comments: { user: id } } }),
+    TreeRedemption.deleteMany({ user: id }),
     Community.updateMany({ members: id }, { $pull: { members: id } }),
   ]);
   await user.deleteOne();

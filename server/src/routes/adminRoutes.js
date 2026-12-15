@@ -18,6 +18,7 @@ const {
     updateSubmissionCredits,
     deleteSubmission,
     deleteUser,
+    notifyUser,
     getDashboardAnalytics,
     getUniqueLocations
 } = require('../controllers/adminController');
@@ -38,6 +39,7 @@ router.put('/reports/:id', updateReportStatus);
 router.get('/users', getUsers);
 router.get('/users/:id', getUserDetails);
 router.put('/users/:id/credits', updateUserCredits);
+router.post('/users/:id/notify', notifyUser);
 router.delete('/users/:id', deleteUser);
 router.get('/communities', getCommunities);
 router.get('/communities/:id', getCommunityDetails);
