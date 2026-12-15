@@ -29,6 +29,7 @@ body.admin {
 
   --gradient-brand: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
   --gradient-hero: linear-gradient(120deg, #11141c 0%, #1e293b 60%, #1d4ed8 140%);
+  --gradient-rainbow: linear-gradient(90deg, #1d4ed8 0%, #60a5fa 100%);
   --shadow-lg: 0 12px 32px rgba(17, 20, 28, 0.08);
 
   --sidebar-width: 250px;
@@ -198,3 +199,15 @@ body.admin .sidebar-close { color: var(--a-sidebar-text); }
 .metric strong { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
 .activity-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem 1.25rem; border-bottom: 1px solid var(--border-light); }
 .activity-row:last-child { border-bottom: 0; }
+
+/* ---------- Review queue ---------- */
+.kpi.mini { padding: 0.85rem 1rem; }
+.kpi.mini .value { font-size: 1.35rem; margin-top: 0.25rem; }
+.photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.photo-pair figure { position: relative; border-radius: var(--radius-md); overflow: hidden; background: #f1f5f9; }
+.photo-pair img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; transition: transform var(--normal); }
+.photo-pair a:hover img { transform: scale(1.03); }
+.photo-pair figcaption { position: absolute; left: 0.5rem; top: 0.5rem; padding: 0.15rem 0.5rem; border-radius: var(--radius-sm); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; color: #fff; background: rgba(17, 20, 28, 0.65); }
+.confidence { height: 6px; border-radius: 3px; background: #e2e8f0; overflow: hidden; margin-top: 0.4rem; }
+.confidence i { display: block; height: 100%; background: var(--conf); }
+.decision { padding: 1rem; border-radius: var(--radius-md); background: var(--bg-body); }
