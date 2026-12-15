@@ -6,6 +6,8 @@ const Transaction = require('../models/Transaction');
 const Post = require('../models/Post');
 const { calculateCredits } = require('../utils/creditCalculator');
 const TreeRedemption = require('../models/TreeRedemption');
+const mongoose = require('mongoose');
+const firebaseAdmin = require('../config/firebase');
 const { sendStatusUpdateEmail, sendAdminMessageEmail } = require('../utils/mailService');
 const { asyncHandler, escapeRegex, safeTimeZone } = require('../utils/helpers');
 
@@ -626,6 +628,41 @@ exports.getDashboardAnalytics = asyncHandler(async (req, res) => {
       },
       credits: creditStats[0] || { totalCredits: 0, avgCredits: 0, maxCredits: 0 },
       topContributors,
+    },
+  });
+});
+
+// @desc    Which outside services are set up (no secrets are returned)
+// @route   GET /api/admin/system
+exports.getSystemStatus = asyncHandler(async (req, res) => {
+  const env = process.env;
+  const aiUrl = env.AI_SERVICE_URL || 'http://localhost:8000';
+
+  // The Python AI service is a separate program: ask its /health route (2 second limit)
+  let aiOnline = false;
+  try {
+    const r = await fetch(`${aiUrl}/health`, { signal: AbortSignal.timeout(2000) });
+    aiOnline = r.ok;
+  } catch { /* not running */ }
+
+  res.json({
+    success: true,
+    data: {
+      services: [
+        { key: 'database', name: 'MongoDB', ok: mongoose.connection.readyState === 1, use: 'Stores users, cleanups, tickets and transactions' },
+        { key: 'firebase', name: 'Firebase Auth', ok: Boolean(firebaseAdmin.isConfigured), use: 'Citizen sign-in (email, Google, phone)' },
+        { key: 'ai', name: 'YOLOv8 AI service', ok: aiOnline, use: `Detects waste in photos (${aiUrl})` },
+        { key: 'gemini', name: 'Google Gemini', ok: Boolean(env.GEMINI_API_KEY), use: 'Photo verification and the chatbot' },
+        { key: 'sightengine', name: 'Sightengine', ok: Boolean(env.SIGHTENGINE_USER && env.SIGHTENGINE_SECRET), use: 'Flags AI-generated or edited photos' },
+        { key: 'cloudinary', name: 'Cloudinary', ok: Boolean(env.CLOUDINARY_CLOUD_NAME && env.CLOUDINARY_API_KEY && env.CLOUDINARY_API_SECRET), use: 'Image hosting (otherwise saved in server/uploads)' },
+        { key: 'mail', name: 'Email (Gmail SMTP)', ok: Boolean(env.MAIL_USER && env.MAIL_PASS), use: 'Ticket, status and admin emails' },
+        { key: 'weather', name: 'OpenWeather', ok: Boolean(env.OPENWEATHER_API_KEY), use: 'Air quality on the dashboard' },
+      ],
+      server: {
+        node: process.version,
+        environment: env.NODE_ENV || 'development',
+        uptimeSeconds: Math.round(process.uptime()),
+      },
     },
   });
 });

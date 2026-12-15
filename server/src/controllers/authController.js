@@ -191,3 +191,30 @@ exports.completePhoneRegistration = asyncHandler(async (req, res) => {
 exports.getMe = asyncHandler(async (req, res) => {
   res.json({ success: true, data: req.user });
 });
+
+// @desc    Change the password of an account that logs in with email + password
+//          (the admin). Firebase users change theirs through Firebase instead.
+// @route   PUT /api/auth/password   body: { currentPassword, newPassword }
+// @access  Private
+exports.changePassword = asyncHandler(async (req, res) => {
+  const { currentPassword, newPassword } = req.body;
+  if (!currentPassword || !newPassword) {
+    return res.status(400).json({ success: false, message: 'Current and new password are required' });
+  }
+  if (String(newPassword).length < 8) {
+    return res.status(400).json({ success: false, message: 'New password must be at least 8 characters' });
+  }
+
+  const user = await User.findById(req.user._id).select('+password');
+  if (!user.password) {
+    return res.status(400).json({ success: false, message: 'This account signs in with Firebase, so it has no password here' });
+  }
+  if (!(await user.comparePassword(currentPassword))) {
+    // 400, not 401: the client treats 401 as "session expired" and would log the admin out
+    return res.status(400).json({ success: false, message: 'Current password is incorrect' });
+  }
+
+  user.password = newPassword; // hashed by the User model's pre-save hook
+  await user.save();
+  res.json({ success: true, message: 'Password changed' });
+});

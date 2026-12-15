@@ -74,7 +74,7 @@ function renderSidebar(activePage) {
     </div>
     <nav class="sidebar-nav">${nav}</nav>
     <div class="sidebar-foot">
-      <div class="system-status"><span class="live-dot"></span><span>All systems operational</span></div>
+      <a class="system-status" href="/admin/settings"><span class="live-dot"></span><span>System status</span></a>
     </div>`);
 }
 

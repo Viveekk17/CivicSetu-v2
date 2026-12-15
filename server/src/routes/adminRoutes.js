@@ -19,6 +19,7 @@ const {
     deleteSubmission,
     deleteUser,
     notifyUser,
+    getSystemStatus,
     getDashboardAnalytics,
     getUniqueLocations
 } = require('../controllers/adminController');
@@ -47,5 +48,6 @@ router.patch('/communities/:id/ngo', setCommunityNGO);
 router.get('/transactions', getTransactions);
 router.get('/analytics', getAnalytics);
 router.get('/dashboard-analytics', getDashboardAnalytics);
+router.get('/system', getSystemStatus);
 
 module.exports = router;

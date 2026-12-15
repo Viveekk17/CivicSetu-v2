@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { register, login, firebaseLogin, getMe, completePhoneRegistration, sendOTP, verifyOTP } = require('../controllers/authController');
+const { register, login, firebaseLogin, getMe, completePhoneRegistration, sendOTP, verifyOTP, changePassword } = require('../controllers/authController');
 const { protect } = require('../middleware/authMiddleware');
 
 // Public routes
@@ -13,5 +13,6 @@ router.post('/phone-register', completePhoneRegistration);
 
 // Protected routes
 router.get('/me', protect, getMe);
+router.put('/password', protect, changePassword);
 
 module.exports = router;

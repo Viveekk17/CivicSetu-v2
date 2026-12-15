@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — CivicSetu Admin</title>
+  <link rel="icon" type="image/png" href="/assets/civicsetu-brand.png">
+
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/admin.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.91.0/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="/js/pages/admin/settings.js"></script>
+</head>
+<body>
+  <aside id="sidebar" class="sidebar"></aside>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <div class="main-col">
+    <header id="header" class="header"></header>
+
+    <main id="page" class="page">
+      <div class="page-head animate-fade-up">
+        <div>
+          <p class="eyebrow">Manage</p>
+          <h1 class="page-title">Settings</h1>
+          <p class="page-subtitle">Your admin account and the services this server is connected to.</p>
+        </div>
+      </div>
+
+      <div class="dash-cols">
+        <section class="card card-pad animate-fade-up">
+          <div class="chart-head">
+            <h2 class="card-title">System status</h2>
+            <button class="btn btn-ghost btn-sm" id="recheck"><i data-lucide="refresh-cw"></i> Check again</button>
+          </div>
+          <p class="tiny faint">Set these in <span class="mono">server/.env</span>. Missing services fall back gracefully — the app still runs.</p>
+          <div class="service-list mt-md" id="services"></div>
+          <p class="tiny faint mt-md" id="server-info"></p>
+        </section>
+
+        <div class="flex-col gap-lg">
+          <section class="card card-pad animate-fade-up">
+            <h2 class="card-title">Admin account</h2>
+            <div class="flex gap-md mt-md" style="align-items:center" id="account"></div>
+          </section>
+
+          <section class="card card-pad animate-fade-up">
+            <h2 class="card-title">Change password</h2>
+            <form id="password-form" class="mt-md" novalidate>
+              <div class="field">
+                <label class="label" for="current">Current password</label>
+                <input class="input" id="current" name="currentPassword" type="password" autocomplete="current-password" required>
+              </div>
+              <div class="field mt-md">
+                <label class="label" for="new">New password</label>
+                <input class="input" id="new" name="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+                <span class="hint">At least 8 characters.</span>
+              </div>
+              <div class="field mt-md">
+                <label class="label" for="confirm">Confirm new password</label>
+                <input class="input" id="confirm" name="confirmPassword" type="password" autocomplete="new-password" required>
+              </div>
+              <button class="btn btn-primary mt-md" id="password-btn"><i data-lucide="key-round"></i> Update password</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
