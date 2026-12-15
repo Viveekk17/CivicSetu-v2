@@ -73,3 +73,62 @@
 .option-card.active { border-color: var(--primary); background: var(--primary-lighter); }
 .option-card strong { font-size: 0.875rem; }
 .option-card small { font-size: 0.72rem; color: var(--text-tertiary); }
+
+/* ---------- Community + NGO pages ---------- */
+.hub-hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.75rem;
+}
+.hub-hero::after { /* soft lavender glow in the corner */
+  content: '';
+  position: absolute;
+  right: -40px;
+  bottom: -40px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 194, 252, 0.3), transparent 70%);
+  pointer-events: none;
+}
+@media (max-width: 767px) { .hub-hero { grid-template-columns: 1fr; padding: 1.25rem; } }
+.hub-hero h1 { margin-top: 0.35rem; font-size: clamp(1.35rem, 3vw, 1.9rem); font-weight: 800; line-height: 1.2; }
+.hub-hero p.sub { margin-top: 0.5rem; max-width: 460px; font-size: 0.875rem; line-height: 1.6; color: var(--text-secondary); }
+.hub-stats { position: relative; z-index: 1; padding: 1.1rem 1.25rem; border-radius: var(--radius-lg); color: #fff; background: linear-gradient(135deg, var(--primary) 0%, #1e3aa8 100%); }
+.hub-stats .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 0.75rem; }
+.hub-stats .hub-kicker { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.8; }
+.hub-stats strong { display: block; font-size: 1.6rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.hub-stats span { display: block; margin-top: 0.3rem; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8; }
+
+.hub-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+@media (max-width: 1023px) { .hub-layout { grid-template-columns: 1fr; } }
+
+.group-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-body);
+  border: 1px solid transparent;
+  animation: slideInLeft 0.3s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+.group-row.mine { background: rgba(20, 36, 138, 0.05); border-color: var(--primary); }
+.group-rank { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; color: var(--rank, var(--text-secondary)); background: color-mix(in srgb, var(--rank, #8a8590) 12%, white); flex-shrink: 0; }
+.group-metrics { display: flex; flex-direction: column; align-items: flex-end; font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.group-metrics span:last-child { color: var(--secondary-dark); font-weight: 600; }
+
+.ngo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+.ngo-card { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem; animation: fadeUp 0.4s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 60ms); }
+.ngo-card.joined { border: 2px solid var(--primary); }
+.ngo-card .desc { flex: 1; font-size: 0.8rem; line-height: 1.55; color: var(--text-secondary); }
+.ngo-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; }
+.ngo-stats div { padding: 0.5rem; border-radius: var(--radius-sm); background: var(--bg-body); text-align: center; }
+.ngo-stats strong { display: block; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.ngo-stats span { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-tertiary); }

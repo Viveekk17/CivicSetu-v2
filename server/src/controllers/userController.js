@@ -12,10 +12,10 @@ exports.getProfile = asyncHandler(async (req, res) => {
 });
 
 // @desc    Search other users by name (for tagging cleanup members)
-// @route   GET /api/users/search?query=
+// @route   GET /api/users/search?q=   (also accepts ?query=)
 // @access  Private
 exports.searchUsers = asyncHandler(async (req, res) => {
-  const query = (req.query.query || '').trim();
+  const query = (req.query.q || req.query.query || '').trim();
   if (!query) return res.json({ success: true, data: [] });
 
   const users = await User.find({

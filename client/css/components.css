@@ -544,3 +544,27 @@
 .leader-metric { display: flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .leader-metric svg { width: 11px; height: 11px; opacity: 0.6; }
 
+/* Search-and-pick list (used by Upload tagging and Create Community) */
+.picker { position: relative; }
+.picker-results {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 20;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 0.35rem;
+  border-radius: var(--radius-md);
+  background: #fff;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-lg);
+  animation: fadeUp 0.15s ease backwards;
+}
+.picker-item { width: 100%; display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem; border-radius: var(--radius-sm); text-align: left; }
+.picker-item:hover { background: var(--primary-lighter); }
+.tag-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tag-chip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.4rem 0.3rem 0.7rem; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 600; background: var(--accent-light); color: var(--primary); animation: scaleIn 0.2s ease backwards; }
+.tag-chip button { display: flex; width: 18px; height: 18px; border-radius: 50%; align-items: center; justify-content: center; }
+.tag-chip button:hover { background: rgba(20, 36, 138, 0.12); }
+.tag-chip svg { width: 12px; height: 12px; }

@@ -1,3 +1,4 @@
+const { isValidObjectId } = require('mongoose');
 const Community = require('../models/Community');
 const { asyncHandler, escapeRegex } = require('../utils/helpers');
 
@@ -31,10 +32,14 @@ exports.searchCommunities = asyncHandler(async (req, res) => {
 });
 
 // @desc    All communities, ranked by the combined impact of their members
-// @route   GET /api/communities
+// @route   GET /api/communities?ngo=true|false
 // @access  Private
 exports.getCommunities = asyncHandler(async (req, res) => {
-  const communities = await Community.find()
+  const filter = {};
+  if (req.query.ngo === 'true') filter.isNGO = true;
+  if (req.query.ngo === 'false') filter.isNGO = { $ne: true };
+
+  const communities = await Community.find(filter)
     .populate('creator', 'name')
     .populate('members', 'name profilePicture impact');
 
@@ -58,7 +63,7 @@ exports.createCommunity = asyncHandler(async (req, res) => {
     return res.status(400).json({ success: false, message: 'Please provide a community name' });
   }
 
-  const extra = Array.isArray(req.body.members) ? req.body.members.filter(Boolean).map(String) : [];
+  const extra = Array.isArray(req.body.members) ? req.body.members.filter(isValidObjectId).map(String) : [];
   const members = [...new Set([req.user.id, ...extra])];
 
   const community = await Community.create({
