@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const {
   getDashboardStats,
+  getMyTransactions,
   getLeaderboard,
   getAQI,
   getAirQuality,
@@ -20,6 +21,7 @@ router.get('/global-impact', getGlobalImpactStats);
 // Protected routes
 router.get('/leaderboard', protect, getLeaderboard);
 router.get('/dashboard', protect, getDashboardStats);
+router.get('/transactions', protect, getMyTransactions);
 router.get('/detailed', protect, getDetailedAnalytics);
 router.get('/categories', protect, getSubmissionsByCategory);
 router.get('/timeline', protect, getProgressTimeline);

@@ -2,7 +2,7 @@ const axios = require('axios');
 const User = require('../models/User');
 const Submission = require('../models/Submission');
 const Transaction = require('../models/Transaction');
-const { asyncHandler } = require('../utils/helpers');
+const { asyncHandler, escapeRegex } = require('../utils/helpers');
 
 // Rough conversion factors used across the app
 const CO2_PER_KG_WASTE = 0.5; // kg CO₂ saved per kg of waste removed
@@ -16,6 +16,39 @@ const sumTransactions = async (userId, type) => {
   ]);
   return row?.total || 0;
 };
+
+// @desc    My full credit history (paged), with all-time totals
+// @route   GET /api/analytics/transactions?type=earned|redeemed&q=&page=1&limit=20
+// @access  Private
+exports.getMyTransactions = asyncHandler(async (req, res) => {
+  const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
+  const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 20, 1), 100);
+
+  const filter = { user: req.user._id };
+  if (['earned', 'redeemed'].includes(req.query.type)) filter.type = req.query.type;
+  const q = (req.query.q || '').trim();
+  if (q) filter.description = { $regex: escapeRegex(q), $options: 'i' };
+
+  const [items, total, earned, redeemed] = await Promise.all([
+    Transaction.find(filter)
+      .sort({ createdAt: -1 })
+      .skip((page - 1) * limit)
+      .limit(limit)
+      .select('type amount description metadata createdAt'),
+    Transaction.countDocuments(filter),
+    sumTransactions(req.user._id, 'earned'),
+    sumTransactions(req.user._id, 'redeemed'),
+  ]);
+
+  res.json({
+    success: true,
+    data: {
+      items,
+      totals: { earned, redeemed, balance: req.user.credits },
+      pagination: { page, limit, total, pages: Math.ceil(total / limit) },
+    },
+  });
+});
 
 // @desc    Numbers for the citizen dashboard
 // @route   GET /api/analytics/dashboard

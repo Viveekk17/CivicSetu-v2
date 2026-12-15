@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Transactions — CivicSetu</title>
+  <link rel="icon" type="image/png" href="/assets/civicsetu-brand.png">
+
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/pages.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.91.0/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="/js/pages/my-transactions.js"></script>
+</head>
+<body>
+  <aside id="sidebar" class="sidebar"></aside>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <div class="main-col">
+    <header id="header" class="header"></header>
+
+    <main id="page" class="page">
+      <div class="page-head animate-fade-up">
+        <div>
+          <p class="eyebrow">Wallet log</p>
+          <h1 class="page-title" data-i18n="nav_transactions">My Transactions</h1>
+          <p class="page-subtitle">Every credit you've earned, redeemed, or spent — all in one place.</p>
+        </div>
+      </div>
+
+      <div class="grid-3 stagger mb-lg" id="totals"></div>
+
+      <section class="card card-pad animate-fade-up">
+        <div class="toolbar">
+          <div class="chip-row" id="filters">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="earned">Earned</button>
+            <button class="chip" data-filter="redeemed">Redeemed</button>
+          </div>
+          <label class="input-icon grow">
+            <i data-lucide="search"></i>
+            <input class="input" id="search" placeholder="Search by description or ticket…">
+          </label>
+          <span class="tiny faint" id="count"></span>
+        </div>
+        <div class="tx-list" id="list"></div>
+        <div class="text-center mt-md" id="more-wrap" hidden>
+          <button class="btn btn-ghost" id="more-btn"><i data-lucide="chevrons-down"></i> Load more</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
