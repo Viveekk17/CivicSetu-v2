@@ -379,6 +379,19 @@ exports.getCommunities = asyncHandler(async (req, res) => {
   res.json({ success: true, count: communities.length, data: communities });
 });
 
+// @desc    Mark / unmark a community as a verified NGO
+// @route   PATCH /api/admin/communities/:id/ngo   body: { isNGO: true|false }
+exports.setCommunityNGO = asyncHandler(async (req, res) => {
+  if (typeof req.body.isNGO !== 'boolean') {
+    return res.status(400).json({ success: false, message: 'isNGO must be true or false' });
+  }
+  const community = await Community.findByIdAndUpdate(req.params.id, { isNGO: req.body.isNGO }, { new: true });
+  if (!community) {
+    return res.status(404).json({ success: false, message: 'Community not found' });
+  }
+  res.json({ success: true, data: community });
+});
+
 // @desc    One community with its members
 // @route   GET /api/admin/communities/:id
 exports.getCommunityDetails = asyncHandler(async (req, res) => {

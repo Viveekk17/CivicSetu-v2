@@ -3,15 +3,19 @@ const { asyncHandler, escapeRegex } = require('../utils/helpers');
 
 const isMember = (community, userId) => community.members.some((m) => String(m._id || m) === String(userId));
 
-// @desc    Search communities by name
-// @route   GET /api/communities/search?q=
+// @desc    Search communities by name (ngo=true → only NGOs, ngo=false → only non-NGOs)
+// @route   GET /api/communities/search?q=&ngo=
 // @access  Private
 exports.searchCommunities = asyncHandler(async (req, res) => {
   const q = (req.query.q || '').trim();
   if (!q) return res.json({ success: true, data: [] });
 
-  const communities = await Community.find({ name: { $regex: escapeRegex(q), $options: 'i' } })
-    .select('name description members')
+  const filter = { name: { $regex: escapeRegex(q), $options: 'i' } };
+  if (req.query.ngo === 'true') filter.isNGO = true;
+  if (req.query.ngo === 'false') filter.isNGO = { $ne: true };
+
+  const communities = await Community.find(filter)
+    .select('name description members isNGO')
     .limit(10);
 
   res.json({
@@ -20,6 +24,7 @@ exports.searchCommunities = asyncHandler(async (req, res) => {
       _id: c._id,
       name: c.name,
       description: c.description,
+      isNGO: Boolean(c.isNGO),
       memberCount: c.members.length,
     })),
   });

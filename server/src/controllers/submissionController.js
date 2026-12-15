@@ -1,6 +1,8 @@
 const fs = require('fs').promises;
+const { isValidObjectId } = require('mongoose');
 const Submission = require('../models/Submission');
 const User = require('../models/User');
+const Community = require('../models/Community');
 const { verifySubmission } = require('../utils/aiVerification');
 const { uploadMultipleToCloudinary } = require('../utils/cloudinary');
 const { sendSubmissionEmail } = require('../utils/mailService');
@@ -121,13 +123,32 @@ exports.createSubmission = asyncHandler(async (req, res) => {
   if (taggingMode === 'members') {
     const ids = safeJsonParse(body.participantIds, null) ?? safeJsonParse(body.taggedUsers, []);
     participantIds = Array.isArray(ids)
-      ? [...new Set(ids.filter(Boolean).map(String))].filter((id) => id !== req.user.id)
+      ? [...new Set(ids.filter(isValidObjectId).map(String))].filter((id) => id !== req.user.id)
       : [];
   } else {
     const ids = safeJsonParse(body.taggedCommunities, []);
-    taggedCommunities = Array.isArray(ids) ? ids.filter(Boolean) : [];
+    taggedCommunities = Array.isArray(ids) ? [...new Set(ids.filter(isValidObjectId).map(String))] : [];
   }
   const members = participantIds.length + 1;
+
+  // Same collaboration rules the upload page shows
+  let tagError = null;
+  if (taggingMode === 'members' && members > 10) {
+    tagError = 'Members mode allows up to 10 participants.';
+  } else if (taggingMode !== 'members') {
+    const label = taggingMode === 'ngo' ? 'NGO' : 'community';
+    if (taggedCommunities.length === 0) {
+      tagError = `Tag at least one ${label} to proceed.`;
+    } else {
+      const found = await Community.find({ _id: { $in: taggedCommunities } }).select('isNGO').lean();
+      if (found.length !== taggedCommunities.length) tagError = `One of the tagged ${label}s no longer exists.`;
+      else if (taggingMode === 'ngo' && found.some((c) => !c.isNGO)) tagError = 'Only verified NGOs can be tagged in NGO mode.';
+    }
+  }
+  if (tagError) {
+    await removeFiles(localPaths);
+    return res.status(400).json({ success: false, message: tagError });
+  }
 
   // AI suggestion only — the admin decides the final amount on approval
   const cap = CREDIT_CAPS[taggingMode];

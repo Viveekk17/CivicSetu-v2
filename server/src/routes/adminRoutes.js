@@ -13,6 +13,7 @@ const {
     getCommunityDetails,
     updateUserCredits,
     getCommunities,
+    setCommunityNGO,
     getUserDetails,
     updateSubmissionCredits,
     deleteSubmission,
@@ -40,6 +41,7 @@ router.put('/users/:id/credits', updateUserCredits);
 router.delete('/users/:id', deleteUser);
 router.get('/communities', getCommunities);
 router.get('/communities/:id', getCommunityDetails);
+router.patch('/communities/:id/ngo', setCommunityNGO);
 router.get('/transactions', getTransactions);
 router.get('/analytics', getAnalytics);
 router.get('/dashboard-analytics', getDashboardAnalytics);

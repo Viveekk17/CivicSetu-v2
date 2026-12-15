@@ -17,6 +17,12 @@ const communitySchema = new mongoose.Schema({
         ref: 'User',
         required: true
     },
+    // Set by an admin when the group is a registered NGO (NGO Darpan).
+    // Cleanups over 50 kg must tag an NGO.
+    isNGO: {
+        type: Boolean,
+        default: false
+    },
     members: [{
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User'
