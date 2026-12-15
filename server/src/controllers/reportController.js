@@ -1,3 +1,4 @@
+const fs = require('fs/promises');
 const Report = require('../models/Report');
 const Submission = require('../models/Submission');
 const { uploadToCloudinary } = require('../utils/cloudinary');
@@ -9,6 +10,8 @@ const TYPES = {
   civic: ['dumping', 'government', 'waterbody', 'other_civic'],
   platform: ['submission', 'credit', 'bug', 'other_platform'],
 };
+// The form says "critical"; the model calls the top level "urgent".
+const PRIORITIES = { low: 'low', medium: 'medium', high: 'high', critical: 'urgent', urgent: 'urgent' };
 
 /** Ticket id that no other report or submission already uses. */
 const uniqueTicketId = async () => {
@@ -22,20 +25,33 @@ const uniqueTicketId = async () => {
 };
 
 // @desc    Raise a helpdesk ticket
-// @route   POST /api/reports  (multipart: category, type, message, image?)
+// @route   POST /api/reports  (multipart: category, type, message, priority?, image?)
 // @access  Private
 exports.createReport = asyncHandler(async (req, res) => {
   const { category, type } = req.body;
   const message = (req.body.message || '').trim();
 
+  // Remove the uploaded file if the request is rejected
+  const reject = async (text) => {
+    if (req.file) await fs.unlink(req.file.path).catch(() => {});
+    return res.status(400).json({ success: false, message: text });
+  };
+
   if (!CATEGORIES.includes(category) || !TYPES[category].includes(type)) {
-    return res.status(400).json({ success: false, message: 'Please choose a valid category and issue type' });
+    return reject('Please choose a valid category and issue type');
   }
   if (message.length < 10) {
-    return res.status(400).json({ success: false, message: 'Please describe the issue in at least 10 characters' });
+    return reject('Please describe the issue in at least 10 characters');
   }
 
-  const reportData = { user: req.user._id, category, type, message, ticketId: await uniqueTicketId() };
+  const reportData = {
+    user: req.user._id,
+    category,
+    type,
+    message,
+    priority: PRIORITIES[req.body.priority] || 'medium',
+    ticketId: await uniqueTicketId(),
+  };
 
   if (req.file) {
     try {

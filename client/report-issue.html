@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Issue — CivicSetu</title>
+  <link rel="icon" type="image/png" href="/assets/civicsetu-brand.png">
+
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/report.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.91.0/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="/js/pages/report-issue.js"></script>
+</head>
+<body>
+  <aside id="sidebar" class="sidebar"></aside>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <div class="main-col">
+    <header id="header" class="header"></header>
+
+    <main id="page" class="page">
+      <!-- Hero -->
+      <section class="card hub-hero animate-fade-up">
+        <div>
+          <p class="eyebrow">Support &amp; Reports</p>
+          <h1>File a structured report</h1>
+          <p class="sub">Civic incidents go to the local response cell; platform tickets reach the engineering team. Every report is tracked end-to-end.</p>
+          <div class="flex gap-sm mt-md" style="flex-wrap:wrap">
+            <span class="pill"><i data-lucide="clock"></i> Avg response: 6h</span>
+            <span class="pill soft"><i data-lucide="lock"></i> Encrypted &amp; logged</span>
+          </div>
+        </div>
+        <div class="hub-stats">
+          <div class="flex items-center justify-between">
+            <p class="hub-kicker">Active workflow</p>
+            <i data-lucide="zap" style="width:16px;height:16px;color:#fcd34d"></i>
+          </div>
+          <ol class="workflow">
+            <li><b>1</b> Submitted</li>
+            <li><b>2</b> Triaged</li>
+            <li><b>3</b> In progress</li>
+            <li><b>4</b> Resolved</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Step 1: choose a category -->
+      <section id="step-1" class="category-grid stagger mt-lg">
+        <button class="card hover-lift category-card" data-category="civic" style="--i:0">
+          <div class="flex items-center justify-between">
+            <span class="icon-tile lg"><i data-lucide="building-2"></i></span>
+            <span class="badge badge-neutral">SLA · 6–24h</span>
+          </div>
+          <p class="eyebrow mt-md">Field report</p>
+          <h3>Civic Issue</h3>
+          <p class="desc">On-the-ground problems that need action by municipal authorities or NGOs.</p>
+          <ul>
+            <li><i data-lucide="check"></i> Illegal dumping or burning sites</li>
+            <li><i data-lucide="check"></i> Drain, lake or waterbody pollution</li>
+            <li><i data-lucide="check"></i> Negligence by ULB / contractor</li>
+            <li><i data-lucide="check"></i> Public safety &amp; sanitation hazards</li>
+          </ul>
+          <span class="go">Continue <i data-lucide="arrow-right"></i></span>
+        </button>
+
+        <button class="card hover-lift category-card" data-category="platform" style="--i:1">
+          <div class="flex items-center justify-between">
+            <span class="icon-tile lg purple"><i data-lucide="laptop"></i></span>
+            <span class="badge badge-neutral">SLA · 1–48h</span>
+          </div>
+          <p class="eyebrow mt-md">Product ticket</p>
+          <h3>Platform Issue</h3>
+          <p class="desc">Bugs, misbehaving features, or anything that breaks your CivicSetu workflow.</p>
+          <ul>
+            <li><i data-lucide="check"></i> Submission stuck in pending / verification</li>
+            <li><i data-lucide="check"></i> Credits not awarded or wrong amount</li>
+            <li><i data-lucide="check"></i> UI bugs, crashes, or login failures</li>
+            <li><i data-lucide="check"></i> Feature requests &amp; usability feedback</li>
+          </ul>
+          <span class="go">Continue <i data-lucide="arrow-right"></i></span>
+        </button>
+      </section>
+
+      <!-- Step 2: the form + a live preview of the ticket -->
+      <section id="step-2" class="report-layout mt-lg" hidden>
+        <form id="report-form" class="card card-pad stack animate-fade-up" novalidate>
+          <button type="button" class="btn btn-ghost btn-sm" id="back-btn" style="align-self:flex-start">
+            <i data-lucide="arrow-left"></i> Change category
+          </button>
+
+          <div class="flex items-center gap-sm">
+            <span class="icon-tile" id="form-icon"></span>
+            <div>
+              <h2 class="card-title" id="form-title">Civic Report</h2>
+              <p class="card-sub">New issue · auto-routed by type &amp; severity</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label">Specific issue</span>
+            <div class="chip-row" id="type-chips"></div>
+          </div>
+
+          <div class="field">
+            <span class="label">Severity</span>
+            <div class="severity-grid" id="severity"></div>
+          </div>
+
+          <!-- Civic: landmark + GPS / Platform: affected page -->
+          <div class="field">
+            <label class="label" for="context-input" id="context-label">Landmark / area</label>
+            <div class="input-row">
+              <input class="input" id="context-input" maxlength="200">
+              <button type="button" class="btn btn-soft" id="context-btn"></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="message">Detailed description</label>
+            <textarea class="textarea" id="message" rows="6" maxlength="2000"></textarea>
+            <span class="hint"><span id="char-count">0</span> characters · min. 10</span>
+          </div>
+
+          <div class="field">
+            <span class="label">Evidence / screenshot <span class="faint">(optional)</span></span>
+            <label class="dropzone" id="dropzone">
+              <input type="file" id="image-input" accept="image/*" hidden>
+              <i data-lucide="image-plus" style="width:26px;height:26px"></i>
+              <p class="small mt-sm"><strong>Tap to attach</strong> (max 5 MB)</p>
+            </label>
+            <div class="evidence" id="evidence" hidden>
+              <img id="evidence-img" alt="Attached evidence">
+              <button type="button" id="remove-image" aria-label="Remove image"><i data-lucide="x"></i></button>
+            </div>
+          </div>
+
+          <div class="alert alert-error" id="form-error" hidden></div>
+          <button type="submit" class="btn btn-primary btn-lg w-full" id="submit-btn">
+            <i data-lucide="send"></i> Submit report
+          </button>
+        </form>
+
+        <aside class="stack">
+          <div class="card card-pad preview-card animate-fade-up">
+            <p class="eyebrow">Ticket preview</p>
+            <h3 class="card-title">How the team will see it</h3>
+            <div class="preview-rows">
+              <div><span>Routed to</span><b id="pv-team">—</b></div>
+              <div><span>Issue</span><b id="pv-type">—</b></div>
+              <div><span>Severity</span><b id="pv-severity">—</b></div>
+              <div><span>Target response</span><b id="pv-sla">—</b></div>
+            </div>
+            <p class="eyebrow mt-md">Auto-attached</p>
+            <div class="preview-rows">
+              <div><span>Viewport</span><b id="pv-viewport"></b></div>
+              <div><span>Time</span><b id="pv-time"></b></div>
+            </div>
+          </div>
+          <div class="card card-pad animate-fade-up">
+            <p class="eyebrow">Tips for faster resolution</p>
+            <ul class="tips" id="tips"></ul>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Step 3: ticket registered -->
+      <section id="step-3" class="report-layout mt-lg" hidden>
+        <div class="card card-pad animate-fade-up">
+          <div class="flex items-center gap-sm">
+            <span class="icon-tile lg success success-mark"><i data-lucide="check"></i></span>
+            <div>
+              <p class="eyebrow">Ticket registered</p>
+              <h2 class="section-title" style="font-size:1.35rem">We're on it</h2>
+            </div>
+          </div>
+          <p class="muted small mt-md">A confirmation has been sent to your registered email. Track progress anytime from My Tickets.</p>
+          <div class="ticket-box">
+            <div>
+              <p class="tiny faint">Your ticket ID</p>
+              <p class="ticket-id" id="ticket-id">—</p>
+            </div>
+            <button class="btn btn-soft btn-sm" id="copy-btn"><i data-lucide="copy"></i> Copy</button>
+          </div>
+          <div class="flex gap-sm mt-lg" style="flex-wrap:wrap">
+            <button class="btn btn-ghost" id="again-btn"><i data-lucide="plus"></i> File another report</button>
+            <a class="btn btn-primary" id="track-link" href="/my-tickets"><i data-lucide="ticket"></i> Track my tickets</a>
+          </div>
+        </div>
+        <div class="card card-pad animate-fade-up">
+          <p class="eyebrow">What happens next</p>
+          <div class="timeline mt-md">
+            <div class="timeline-step current"><p>Triaged within 1h</p><p>Auto-routed to the right team based on type &amp; severity.</p></div>
+            <div class="timeline-step"><p>Investigation</p><p>You may be contacted on email for additional details.</p></div>
+            <div class="timeline-step"><p>Resolution</p><p>You receive a closing note with action taken.</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
