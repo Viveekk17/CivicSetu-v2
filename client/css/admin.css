@@ -1,0 +1,200 @@
+/* ==========================================================
+   admin.css — Admin portal theme + layout.
+
+   The admin pages reuse every component from components.css
+   (cards, buttons, tables, modals, chips). Only the colour
+   tokens change: a slate workspace with a blue accent and a
+   dark sidebar, so the portal looks "official" but costs
+   almost no extra CSS.
+   ========================================================== */
+
+body.admin {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-mid: #1d4ed8;
+  --primary-light: #60a5fa;
+  --primary-lighter: #eff4ff;
+  --secondary: #64748b;
+  --secondary-dark: #475569;
+  --accent: #bfdbfe;
+  --accent-light: #eef2f7;
+
+  --bg-body: #f6f7f9;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-tertiary: #9ca3af;
+  --border-light: #e6e8ec;
+  --border-medium: #d5d8de;
+  --border-dark: #9ca3af;
+
+  --gradient-brand: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+  --gradient-hero: linear-gradient(120deg, #11141c 0%, #1e293b 60%, #1d4ed8 140%);
+  --shadow-lg: 0 12px 32px rgba(17, 20, 28, 0.08);
+
+  --sidebar-width: 250px;
+  --a-sidebar: #11141c;
+  --a-sidebar-text: #9aa3b2;
+  --a-sidebar-strong: #f3f4f8;
+}
+
+/* ---------- Sidebar (dark) ---------- */
+body.admin .sidebar {
+  background: var(--a-sidebar);
+  border-right: 0;
+  color: var(--a-sidebar-text);
+}
+body.admin .sidebar-head { border-bottom-color: rgba(255, 255, 255, 0.06); }
+body.admin .brand .wordmark { color: #fff; }
+body.admin .brand .wordmark span { color: #a5b4fc; }
+body.admin .brand .tagline { color: var(--a-sidebar-text); }
+
+.nav-section {
+  margin: 1rem 0 0.35rem;
+  padding: 0 0.75rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5b6475;
+}
+.nav-section:first-child { margin-top: 0; }
+
+body.admin .nav-link { position: relative; color: var(--a-sidebar-text); }
+body.admin .nav-link:hover { background: rgba(255, 255, 255, 0.045); color: var(--a-sidebar-strong); }
+body.admin .nav-link.active { background: rgba(96, 165, 250, 0.1); color: var(--a-sidebar-strong); }
+body.admin .nav-link.active::before { /* bar on the left of the active link */
+  content: '';
+  position: absolute;
+  left: -0.75rem;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: #60a5fa;
+}
+body.admin .nav-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+.nav-count {
+  margin-left: auto;
+  min-width: 20px;
+  padding: 0.05rem 0.4rem;
+  border-radius: var(--radius-full);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+  background: #dc2626;
+}
+body.admin .sidebar-foot { border-top-color: rgba(255, 255, 255, 0.06); }
+.system-status { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; font-size: 0.72rem; color: var(--a-sidebar-text); }
+
+/* Desktop: the sidebar is always there; the menu button shrinks it to icons */
+@media (min-width: 768px) {
+  body.admin .sidebar { transform: none; box-shadow: none; transition: width var(--normal) ease; }
+  body.admin .main-col { margin-left: var(--sidebar-width); }
+  body.admin.collapsed { --sidebar-width: 72px; }
+  body.admin.collapsed .nav-label,
+  body.admin.collapsed .nav-section,
+  body.admin.collapsed .nav-count,
+  body.admin.collapsed .brand > div,
+  body.admin.collapsed .system-status span:last-child { display: none; }
+  body.admin.collapsed .nav-link { justify-content: center; }
+  body.admin.collapsed .sidebar-head { justify-content: center; padding: 0; }
+}
+body.admin .main-col { transition: margin-left var(--normal) ease; }
+body.admin .sidebar-close { color: var(--a-sidebar-text); }
+@media (min-width: 768px) { .hide-desktop { display: none !important; } }
+
+/* ---------- Top bar ---------- */
+.crumbs { display: flex; align-items: center; gap: 0.4rem; font-size: 0.875rem; color: var(--text-tertiary); }
+.crumbs strong { color: var(--text-primary); }
+.crumbs svg { width: 12px; height: 12px; }
+.bell-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 16px;
+  color: #fff;
+  background: #dc2626;
+}
+.admin-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-lighter);
+}
+
+/* ---------- Shared admin page pieces ---------- */
+.a-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.kpi { padding: 1.1rem 1.25rem; }
+.kpi .label { display: flex; align-items: center; justify-content: space-between; font-size: 0.72rem; font-weight: 600; color: var(--text-tertiary); }
+.kpi .label svg { width: 16px; height: 16px; color: var(--kpi, var(--primary)); }
+.kpi .value { margin-top: 0.5rem; font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.kpi .note { margin-top: 0.25rem; font-size: 0.72rem; color: var(--text-tertiary); }
+
+.table-card { padding: 0; overflow: hidden; }
+.table-card .table-wrap { overflow-x: auto; }
+.table-card .card-header { padding: 1rem 1.25rem; margin: 0; border-bottom: 1px solid var(--border-light); }
+.table-card .pager-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.75rem 1.25rem; border-top: 1px solid var(--border-light); font-size: 0.78rem; color: var(--text-tertiary); }
+.cell-user { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
+.cell-user .avatar { width: 32px; height: 32px; }
+.cell-user p { line-height: 1.25; }
+.row-actions { display: flex; gap: 0.35rem; justify-content: flex-end; }
+
+/* ---------- Login page ---------- */
+.admin-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: #14248a;
+  position: relative;
+  overflow: hidden;
+}
+.admin-login::before,
+.admin-login::after { /* two soft circles in the background */
+  content: '';
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.12;
+}
+.admin-login::before { top: -300px; right: -200px; background: #fff; }
+.admin-login::after { bottom: -300px; left: -200px; background: #0e1a66; opacity: 0.5; }
+.admin-login .card { position: relative; z-index: 1; width: 100%; max-width: 420px; padding: 2.25rem 2rem; }
+.admin-login .back { position: absolute; top: 1.5rem; left: 1.5rem; z-index: 1; color: rgba(255, 255, 255, 0.7); display: flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; }
+.admin-login .back:hover { color: #fff; }
+
+/* ---------- Admin dashboard ---------- */
+.quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border-light); }
+@media (max-width: 900px) { .quick-grid { grid-template-columns: repeat(2, 1fr); } }
+.quick-grid a { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 1.25rem; background: #fff; font-size: 0.875rem; transition: background var(--fast); }
+.quick-grid a:hover { background: #f4f5f8; }
+.quick-grid strong { flex: 1; }
+.quick-grid a > svg:last-child { width: 15px; height: 15px; color: var(--text-tertiary); transition: transform var(--fast); }
+.quick-grid a:hover > svg:last-child { transform: translateX(3px); color: var(--primary); }
+
+.dash-cols { display: grid; grid-template-columns: 3fr 2fr; gap: 1.25rem; }
+@media (max-width: 1023px) { .dash-cols { grid-template-columns: 1fr; } }
+.stat-rows li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 1.25rem; border-bottom: 1px solid var(--border-light); }
+.stat-rows li:last-child { border-bottom: 0; }
+.stat-rows strong { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.metric { display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1rem; border-radius: var(--radius-md); background: color-mix(in srgb, var(--m) 8%, white); }
+.metric p:first-child { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--m); }
+.metric strong { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.activity-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem 1.25rem; border-bottom: 1px solid var(--border-light); }
+.activity-row:last-child { border-bottom: 0; }

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — CivicSetu Admin</title>
+  <link rel="icon" type="image/png" href="/assets/civicsetu-brand.png">
+
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/admin.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.91.0/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="/js/pages/admin/dashboard.js"></script>
+</head>
+<body>
+  <aside id="sidebar" class="sidebar"></aside>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <div class="main-col">
+    <header id="header" class="header"></header>
+
+    <main id="page" class="page">
+      <div class="page-head animate-fade-up">
+        <div>
+          <p class="eyebrow">Overview</p>
+          <h1 class="page-title">Admin Dashboard</h1>
+          <p class="page-subtitle">Real-time view of platform activity, submissions and operations.</p>
+        </div>
+        <a class="btn btn-primary" href="/admin/requests"><i data-lucide="zap"></i> Review queue</a>
+      </div>
+
+      <div class="a-kpis stagger" id="kpis"></div>
+
+      <section class="card table-card mt-lg animate-fade-up">
+        <div class="card-header">
+          <div><h2 class="card-title">Quick actions</h2><p class="card-sub">Jump straight into the most-used admin views</p></div>
+        </div>
+        <div class="quick-grid">
+          <a href="/admin/requests"><span class="icon-tile"><i data-lucide="inbox"></i></span><strong>Review queue</strong><i data-lucide="arrow-right"></i></a>
+          <a href="/admin/submissions"><span class="icon-tile success"><i data-lucide="circle-check"></i></span><strong>Verified cleanups</strong><i data-lucide="arrow-right"></i></a>
+          <a href="/admin/tree-requests"><span class="icon-tile warning"><i data-lucide="sprout"></i></span><strong>Tree requests</strong><i data-lucide="arrow-right"></i></a>
+          <a href="/admin/analytics"><span class="icon-tile info"><i data-lucide="chart-column"></i></span><strong>Analytics</strong><i data-lucide="arrow-right"></i></a>
+        </div>
+      </section>
+
+      <div class="dash-cols mt-lg">
+        <section class="card table-card animate-fade-up">
+          <div class="card-header">
+            <div><h2 class="card-title">Platform totals</h2><p class="card-sub">All-time counters</p></div>
+            <span class="badge badge-info">All-time</span>
+          </div>
+          <ul class="stat-rows" id="totals"></ul>
+        </section>
+        <section class="card table-card animate-fade-up">
+          <div class="card-header">
+            <div><h2 class="card-title">Last 7 days</h2><p class="card-sub">Rolling weekly snapshot</p></div>
+            <span class="badge badge-success"><span class="live-dot"></span> Live</span>
+          </div>
+          <div class="card-pad stack-sm" id="week"></div>
+        </section>
+      </div>
+
+      <section class="card table-card mt-lg animate-fade-up">
+        <div class="card-header">
+          <div><h2 class="card-title">Recent activity</h2><p class="card-sub">Latest cleanups and redemptions</p></div>
+        </div>
+        <div id="recent"></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

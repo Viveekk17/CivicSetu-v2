@@ -72,7 +72,8 @@ export async function refreshUser() {
   }
 }
 
-export async function logout() {
+/** Sign out everywhere, then go to `redirect` (admins go back to /admin/login). */
+export async function logout(redirect = '/') {
   clearSession();
   try {
     const { auth, fb } = await getFirebase();
@@ -80,7 +81,7 @@ export async function logout() {
   } catch {
     // Firebase not configured / not loaded — nothing else to do
   }
-  window.location.href = '/';
+  window.location.href = redirect;
 }
 
 /* ---------------- Login methods ---------------- */

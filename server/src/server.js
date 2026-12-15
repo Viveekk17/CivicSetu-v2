@@ -72,6 +72,9 @@ app.use('/api', (req, res) => {
 });
 
 // ---------- Frontend (static HTML pages) ----------
+// /admin on its own opens the admin dashboard
+app.get(['/admin', '/admin/'], (req, res) => res.redirect('/admin/dashboard'));
+
 // `extensions: ['html']` lets /dashboard serve dashboard.html (clean URLs)
 app.use(express.static(CLIENT_DIR, { extensions: ['html'] }));
 

@@ -339,3 +339,30 @@ export function statCard({ label, value = 0, suffix = '', iconName, color = 'var
 export function runCountUps(root = document) {
   $$('[data-count]', root).forEach((el) => countUp(el, Number(el.dataset.count), 1200, Number(el.dataset.digits) || 0));
 }
+
+/* ---------------- Dropdowns ---------------- */
+
+/**
+ * Dropdown menus: a button with data-toggle="<id>" opens the .dropdown with
+ * that id (adds .open). Clicking anywhere else closes it.
+ */
+let dropdownsReady = false;
+export function setupDropdowns() {
+  if (dropdownsReady) return; // one document listener is enough
+  dropdownsReady = true;
+  document.addEventListener('click', (e) => {
+    const toggle = e.target.closest('[data-toggle]');
+    const openDropdown = $('.dropdown.open');
+
+    if (toggle) {
+      const dropdown = document.getElementById(toggle.dataset.toggle);
+      const willOpen = !dropdown.classList.contains('open');
+      $$('.dropdown.open').forEach((d) => d.classList.remove('open'));
+      dropdown.classList.toggle('open', willOpen);
+      if (willOpen) dropdown.dispatchEvent(new Event('dropdown:open'));
+      return;
+    }
+    // Click outside any open dropdown → close it
+    if (openDropdown && !e.target.closest('.dropdown-panel')) openDropdown.classList.remove('open');
+  });
+}

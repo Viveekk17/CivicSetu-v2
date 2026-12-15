@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — CivicSetu</title>
+  <link rel="icon" type="image/png" href="/assets/civicsetu-brand.png">
+
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/admin.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.91.0/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="/js/pages/admin/login.js"></script>
+</head>
+<body>
+  <main class="admin-login">
+    <a class="back" href="/"><i data-lucide="arrow-left"></i> Back to site</a>
+
+    <div class="card animate-scale-in">
+      <div class="text-center">
+        <img src="/assets/civicsetu-brand.png" alt="CivicSetu logo" width="64" height="64" style="margin:0 auto">
+        <p class="mt-sm" style="font-size:1.6rem;font-weight:800">
+          <span style="color:#14248a">CIVIC</span><span style="color:#998fc7">सेतु</span>
+        </p>
+        <h1 class="section-title" style="font-size:1.25rem">Admin Portal</h1>
+        <p class="muted small">Authorised government personnel only</p>
+      </div>
+
+      <div class="alert alert-error mt-md" id="error" hidden></div>
+
+      <form id="login-form" class="stack mt-lg">
+        <div class="field">
+          <label class="label" for="email">Officer email</label>
+          <label class="input-icon"><i data-lucide="id-card"></i><input class="input" id="email" type="email" autocomplete="username" placeholder="admin@civicsetu.in" required></label>
+        </div>
+        <div class="field">
+          <label class="label" for="password">Secure password</label>
+          <label class="input-icon"><i data-lucide="lock"></i><input class="input" id="password" type="password" autocomplete="current-password" placeholder="••••••••" required></label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg w-full" id="submit">
+          <i data-lucide="shield-check"></i> Access dashboard
+        </button>
+      </form>
+      <p class="tiny faint text-center mt-md"><i data-lucide="lock" style="width:12px;height:12px;display:inline"></i> Sessions are logged and monitored</p>
+    </div>
+  </main>
+</body>
+</html>

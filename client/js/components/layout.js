@@ -11,7 +11,7 @@
 import { api } from '../core/api.js';
 import { getUser, refreshUser, requireAuth, logout } from '../core/auth.js';
 import { t, applyTranslations, toggleLanguage, getLanguage } from '../core/i18n.js';
-import { $, $$, esc, icon, setHTML, refreshIcons, formatNumber, formatDate, timeAgo, avatarImg, notify, statusBadge } from '../core/ui.js';
+import { $, $$, esc, icon, setHTML, refreshIcons, formatNumber, formatDate, timeAgo, avatarImg, notify, statusBadge, setupDropdowns } from '../core/ui.js';
 import { initChatbot } from './chatbot.js';
 
 const NAV_ITEMS = [
@@ -172,24 +172,6 @@ function updateUserInfo() {
 }
 
 /* ---------- Dropdowns: only one open at a time, close on outside click ---------- */
-
-function setupDropdowns() {
-  document.addEventListener('click', (e) => {
-    const toggle = e.target.closest('[data-toggle]');
-    const openDropdown = $('.dropdown.open');
-
-    if (toggle) {
-      const dropdown = document.getElementById(toggle.dataset.toggle);
-      const willOpen = !dropdown.classList.contains('open');
-      $$('.dropdown.open').forEach((d) => d.classList.remove('open'));
-      dropdown.classList.toggle('open', willOpen);
-      if (willOpen) dropdown.dispatchEvent(new Event('dropdown:open'));
-      return;
-    }
-    // Click outside any open dropdown → close it
-    if (openDropdown && !e.target.closest('.dropdown-panel')) openDropdown.classList.remove('open');
-  });
-}
 
 /* ---------- Tree redemption history ---------- */
 
