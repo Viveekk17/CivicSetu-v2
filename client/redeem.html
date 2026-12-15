@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redeem — CivicSetu</title>
+  <link rel="icon" type="image/png" href="/assets/civicsetu-brand.png">
+
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/redeem.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.91.0/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="/js/pages/redeem.js"></script>
+</head>
+<body>
+  <aside id="sidebar" class="sidebar"></aside>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <div class="main-col">
+    <header id="header" class="header"></header>
+
+    <main id="page" class="page">
+      <!-- Hero -->
+      <section class="market-hero animate-fade-up">
+        <div>
+          <p class="hero-kicker"><i data-lucide="gift"></i> Reward Marketplace</p>
+          <h1>Redeem your impact</h1>
+          <p class="market-sub">Convert your civic credits into trees, bus passes, utility offsets and recognition. Every redemption funds real-world impact.</p>
+          <button class="btn btn-pill market-browse" id="browse-btn">Browse rewards <i data-lucide="arrow-down"></i></button>
+        </div>
+        <div class="market-balance">
+          <p class="hero-kicker">Available balance</p>
+          <p><span class="market-balance-value" id="balance">0</span> <span class="tiny" style="opacity:.8">credits</span></p>
+          <p class="tiny" style="opacity:.75" id="affordable-note"></p>
+          <p class="tiny" style="opacity:.6;margin-top:.5rem">Earn more by uploading verified cleanups or reporting civic issues.</p>
+        </div>
+      </section>
+
+      <div class="alert alert-success mt-lg" id="redeem-success" hidden></div>
+
+      <!-- Filters -->
+      <div class="toolbar mt-lg" id="rewards-grid">
+        <div class="chip-row" id="tabs"></div>
+        <label class="input-icon grow">
+          <i data-lucide="search"></i>
+          <input class="input" id="search" placeholder="Search rewards…">
+        </label>
+        <select class="select" id="sort" style="width:auto">
+          <option value="affordable">Affordable first</option>
+          <option value="low">Cost: low to high</option>
+          <option value="high">Cost: high to low</option>
+        </select>
+      </div>
+
+      <div class="reward-grid" id="grid"></div>
+    </main>
+  </div>
+</body>
+</html>

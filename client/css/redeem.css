@@ -1,0 +1,51 @@
+/* ==========================================================================
+   redeem.css — reward marketplace (redeem.html)
+   ========================================================================== */
+
+.market-hero {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 2rem;
+  border-radius: var(--radius-xl);
+  color: #fff;
+  background: var(--gradient-hero);
+  box-shadow: 0 20px 50px rgba(14, 26, 102, 0.25);
+}
+@media (max-width: 767px) { .market-hero { grid-template-columns: 1fr; padding: 1.5rem; } }
+.market-hero h1 { margin-top: 0.4rem; font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 900; letter-spacing: -0.02em; }
+.hero-kicker { display: flex; align-items: center; gap: 0.4rem; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.65); }
+.hero-kicker svg { width: 13px; height: 13px; color: var(--accent); }
+.market-sub { margin-top: 0.6rem; max-width: 520px; font-size: 0.9rem; line-height: 1.6; color: rgba(255, 255, 255, 0.75); }
+.market-browse { margin-top: 1.25rem; color: var(--primary); background: #fff; }
+.market-browse:hover { transform: translateY(-2px); }
+.market-balance { padding: 1.25rem; border-radius: var(--radius-lg); background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.15); }
+.market-balance-value { font-size: 2.6rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+
+.reward-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+
+.reward-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.25rem;
+  animation: fadeUp 0.4s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+.reward-card.locked { opacity: 0.75; }
+.reward-top { display: flex; align-items: center; justify-content: space-between; }
+.reward-name { font-size: 1rem; font-weight: 700; }
+.reward-desc { flex: 1; font-size: 0.8rem; line-height: 1.5; color: var(--text-secondary); }
+.reward-impact { display: flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; color: var(--text-tertiary); }
+.reward-impact svg { width: 13px; height: 13px; color: var(--success); }
+.reward-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-top: 0.75rem; border-top: 1px solid var(--border-light); }
+.reward-cost { font-size: 1.2rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.reward-cost small { display: block; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-tertiary); }
+
+/* Confirmation modal rows */
+.confirm-rows { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem; }
+.confirm-rows div { display: flex; justify-content: space-between; padding: 0.7rem 0.9rem; border-radius: var(--radius-md); background: var(--bg-body); font-size: 0.85rem; }
+.confirm-rows div.after { background: var(--primary); color: #fff; }
+.confirm-rows b { font-variant-numeric: tabular-nums; }

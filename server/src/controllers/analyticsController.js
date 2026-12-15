@@ -147,14 +147,27 @@ exports.getAirQuality = asyncHandler(async (req, res) => {
 });
 
 /** Start date + $group key for each analytics period. */
-const periodConfig = (period) => {
+/** A valid IANA time zone name from the browser (e.g. "Asia/Kolkata"), else UTC. */
+const safeTimeZone = (tz) => {
+  try {
+    if (typeof tz === 'string' && tz) {
+      new Intl.DateTimeFormat('en', { timeZone: tz });
+      return tz;
+    }
+  } catch { /* invalid name */ }
+  return 'UTC';
+};
+
+/** Group by the user's local hour/day/month so the chart labels line up. */
+const periodConfig = (period, timezone) => {
   const now = Date.now();
   const day = 24 * 60 * 60 * 1000;
-  const d = { day: { $dayOfMonth: '$createdAt' }, month: { $month: '$createdAt' }, year: { $year: '$createdAt' } };
+  const part = (op) => ({ [op]: { date: '$createdAt', timezone } });
+  const d = { day: part('$dayOfMonth'), month: part('$month'), year: part('$year') };
 
   switch (period) {
     case '24h':
-      return { start: new Date(now - day), groupBy: { hour: { $hour: '$createdAt' }, ...d } };
+      return { start: new Date(now - day), groupBy: { hour: part('$hour'), ...d } };
     case '7days':
       return { start: new Date(now - 7 * day), groupBy: d };
     case '1month':
@@ -168,12 +181,13 @@ const periodConfig = (period) => {
 };
 
 // @desc    Full analytics page data
-// @route   GET /api/analytics/detailed?period=24h|7days|1month|1year
+// @route   GET /api/analytics/detailed?period=24h|7days|1month|1year&tz=Asia/Kolkata
 // @access  Private
 exports.getDetailedAnalytics = asyncHandler(async (req, res) => {
   const user = req.user;
   const period = ['24h', '7days', '1month', '1year'].includes(req.query.period) ? req.query.period : '1year';
-  const { start, groupBy } = periodConfig(period);
+  const timezone = safeTimeZone(req.query.tz);
+  const { start, groupBy } = periodConfig(period, timezone);
 
   const [allSubmissions, earned, redeemed, creditsTrend, monthlyActivity] = await Promise.all([
     Submission.find({ user: user._id }).select('status weight weightKg'),
@@ -188,7 +202,7 @@ exports.getDetailedAnalytics = asyncHandler(async (req, res) => {
       { $match: { user: user._id } },
       {
         $group: {
-          _id: { month: { $month: '$createdAt' }, year: { $year: '$createdAt' } },
+          _id: { month: { $month: { date: '$createdAt', timezone } }, year: { $year: { date: '$createdAt', timezone } } },
           count: { $sum: 1 },
           verified: { $sum: { $cond: [{ $eq: ['$status', 'verified'] }, 1, 0] } },
         },

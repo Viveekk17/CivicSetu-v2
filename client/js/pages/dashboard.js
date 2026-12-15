@@ -4,7 +4,7 @@
  * AQI widget, recent transactions, leaderboard.
  */
 import { api } from '../core/api.js';
-import { getUser, saveUser, userId } from '../core/auth.js';
+import { getUser, saveUser } from '../core/auth.js';
 import { t } from '../core/i18n.js';
 import {
   $, esc, icon, setHTML, formatNumber, timeAgo, countUp,
@@ -12,9 +12,8 @@ import {
 } from '../core/ui.js';
 import { initLayout } from '../components/layout.js';
 import { initAQIWidget } from '../components/aqi.js';
+import { pagedList, initLeaderboard } from '../components/leaderboard.js';
 
-const PAGE_SIZE = 5;
-const RANK_COLORS = { 1: '#D4A017', 2: '#7C8B9C', 3: '#B45309' }; // gold, silver, bronze
 
 const PLATFORM_STATS = [
   { key: 'civicActions', label: 'Actions', icon: 'circle-check', color: '#34d399' },
@@ -101,41 +100,6 @@ function activityRow(item, i) {
     </div>`;
 }
 
-/**
- * A small reusable "list with pages" renderer.
- * Re-renders the card body whenever the user clicks the arrows.
- */
-function pagedList(box, { title, subtitle = '', headIcon = '', items, renderRow, empty }) {
-  let page = 0;
-  const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
-
-  function render() {
-    const slice = items.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
-    setHTML(box, `
-      <div class="card-header">
-        <div class="flex items-center gap-sm" style="min-width:0">
-          ${headIcon}
-          <div style="min-width:0"><h3 class="card-title">${title}</h3>${subtitle ? `<p class="card-sub">${subtitle}</p>` : ''}</div>
-        </div>
-        ${totalPages > 1 ? `
-          <div class="pager">
-            <button class="icon-btn sm" data-dir="-1" ${page === 0 ? 'disabled' : ''} aria-label="Previous">${icon('chevron-left')}</button>
-            <span>${page + 1} / ${totalPages}</span>
-            <button class="icon-btn sm" data-dir="1" ${page >= totalPages - 1 ? 'disabled' : ''} aria-label="Next">${icon('chevron-right')}</button>
-          </div>` : ''}
-      </div>
-      <div>${items.length ? slice.map((item, i) => renderRow(item, i, page * PAGE_SIZE + i)).join('') : empty}</div>`);
-  }
-
-  box.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-dir]');
-    if (!btn) return;
-    page = Math.min(totalPages - 1, Math.max(0, page + Number(btn.dataset.dir)));
-    render();
-  });
-  render();
-}
-
 function renderActivity(recent) {
   const drafts = JSON.parse(localStorage.getItem('eco_trace_drafts') || '[]').map((d) => ({
     _id: d.id, type: 'draft', description: `Draft: ${d.locationName || 'Cleanup'}`, amount: 0, createdAt: d.timestamp,
@@ -150,47 +114,13 @@ function renderActivity(recent) {
 }
 
 /* =====================================================================
-   Leaderboard
-   ===================================================================== */
-
-async function renderLeaderboard() {
-  const box = $('#leaderboard');
-  setHTML(box, loaderHTML(''));
-  try {
-    const { data } = await api.get('/analytics/leaderboard?limit=20');
-    const me = userId(getUser());
-
-    pagedList(box, {
-      title: 'Environmental Leaderboard',
-      subtitle: `${data.length} participants`,
-      headIcon: `<span class="icon-tile sm warning">${icon('trophy')}</span>`,
-      items: data,
-      empty: emptyHTML('trophy', 'No users on the leaderboard yet'),
-      renderRow: (u, i, index) => {
-        const rank = u.rank || index + 1;
-        const isMe = String(u._id) === me;
-        return `
-          <div class="leader-row ${isMe ? 'me' : ''}" style="--i:${i};--rank:${RANK_COLORS[rank] || 'var(--text-secondary)'}">
-            <span class="leader-rank">#${rank}</span>
-            <p class="grow small semibold truncate">${esc(u.name)}${isMe ? ' <span class="tiny" style="opacity:.75">(You)</span>' : ''}</p>
-            <span class="leader-metric" style="color:${isMe ? '#fff' : 'var(--primary)'}">${icon('wind')} ${(u.impact?.pollutionSaved || 0).toFixed(1)} kg</span>
-            <span class="leader-metric" style="color:${isMe ? '#fff' : 'var(--secondary)'}">${icon('tree-pine')} ${u.impact?.treesPlanted || 0}</span>
-          </div>`;
-      },
-    });
-  } catch (err) {
-    setHTML(box, `<p class="text-danger small text-center">${esc(err.message)}</p>`);
-  }
-}
-
-/* =====================================================================
    Start
    ===================================================================== */
 
 async function start() {
   $('#welcome-name').textContent = getUser()?.name || 'Citizen';
   initAQIWidget($('#aqi-widget'));
-  renderLeaderboard();
+  initLeaderboard($('#leaderboard'));
 
   // The banner works without the global stats, so load them separately
   api.get('/analytics/global-impact').then((res) => renderHero(res.data)).catch(() => renderHero());
