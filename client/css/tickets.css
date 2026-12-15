@@ -1,0 +1,53 @@
+/* ==========================================================
+   tickets.css — My Tickets (expandable ticket cards)
+   ========================================================== */
+
+.ticket-list { display: flex; flex-direction: column; gap: 0.85rem; }
+
+.ticket {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  transition: border-color var(--normal), box-shadow var(--normal);
+  animation: fadeUp 0.35s var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 50ms);
+}
+.ticket.open { border-color: var(--status); box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--status) 30%, transparent); }
+
+.ticket-head { width: 100%; display: flex; gap: 0.9rem; padding: 1.1rem 1.25rem; text-align: left; }
+.ticket-head .icon-tile { background: color-mix(in srgb, var(--status) 12%, white); color: var(--status); }
+.ticket-head .summary { flex: 1; min-width: 0; }
+.ticket-id-chip { font-family: ui-monospace, monospace; font-size: 0.72rem; font-weight: 700; color: var(--primary); cursor: copy; }
+.ticket-id-chip:hover { text-decoration: underline; }
+.ticket-status { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.2rem 0.55rem; border-radius: var(--radius-full); color: var(--status); background: color-mix(in srgb, var(--status) 12%, white); }
+.ticket-desc { margin-top: 0.35rem; font-size: 0.8rem; color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ticket-foot { display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: 0.72rem; color: var(--text-tertiary); }
+.ticket-foot .toggle { display: flex; align-items: center; gap: 0.25rem; font-weight: 700; color: var(--primary); }
+.ticket-foot .toggle svg { width: 14px; height: 14px; transition: transform var(--normal); }
+.ticket.open .ticket-foot .toggle svg { transform: rotate(180deg); }
+
+/*
+  Expand / collapse: animating grid-template-rows from 0fr to 1fr lets
+  the body grow to its natural height without measuring it in JS.
+*/
+.ticket-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s var(--ease-out); }
+.ticket.open .ticket-body { grid-template-rows: 1fr; }
+.ticket-body > div { overflow: hidden; }
+.ticket-inner { display: flex; flex-direction: column; gap: 1.1rem; padding: 0 1.25rem 1.25rem; border-top: 1px solid var(--border-light); padding-top: 1.1rem; }
+
+/* Progress bar with 4 stage dots */
+.track-top { display: flex; justify-content: space-between; font-size: 0.75rem; }
+.track-bar { height: 6px; margin-top: 0.5rem; border-radius: 3px; background: #e2e8f0; overflow: hidden; }
+.track-fill { height: 100%; width: 0; border-radius: inherit; background: var(--status); transition: width 0.7s var(--ease-out); }
+.track-stages { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 0.75rem; text-align: center; font-size: 0.68rem; color: var(--text-tertiary); }
+.track-stages span { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+.track-stages b { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #cbd5e1; color: #94a3b8; font-size: 0.65rem; background: #fff; }
+.track-stages b svg { width: 12px; height: 12px; }
+.track-stages .reached b { border-color: var(--status); background: var(--status); color: #fff; }
+.track-stages .reached { color: var(--text-primary); font-weight: 600; }
+.track-stages .active b { box-shadow: 0 0 0 4px color-mix(in srgb, var(--status) 18%, transparent); }
+
+.ticket-section-title { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 0.4rem; }
+.ticket-full { font-size: 0.85rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+.ticket-evidence { max-width: 320px; max-height: 220px; border-radius: var(--radius-md); object-fit: cover; }
+.diagnostics { padding: 0.75rem 1rem; border-radius: var(--radius-md); background: #f8fafc; font-family: ui-monospace, monospace; font-size: 0.72rem; line-height: 1.7; color: var(--text-secondary); word-break: break-all; }

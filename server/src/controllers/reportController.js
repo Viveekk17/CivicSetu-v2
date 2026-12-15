@@ -29,7 +29,8 @@ const uniqueTicketId = async () => {
 // @access  Private
 exports.createReport = asyncHandler(async (req, res) => {
   const { category, type } = req.body;
-  const message = (req.body.message || '').trim();
+  // Multipart forms send CRLF line breaks; store plain \n
+  const message = (req.body.message || '').replace(/\r\n/g, '\n').trim();
 
   // Remove the uploaded file if the request is rejected
   const reject = async (text) => {
