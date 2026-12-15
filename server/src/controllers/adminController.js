@@ -7,7 +7,7 @@ const Post = require('../models/Post');
 const { calculateCredits } = require('../utils/creditCalculator');
 const TreeRedemption = require('../models/TreeRedemption');
 const { sendStatusUpdateEmail, sendAdminMessageEmail } = require('../utils/mailService');
-const { asyncHandler, escapeRegex } = require('../utils/helpers');
+const { asyncHandler, escapeRegex, safeTimeZone } = require('../utils/helpers');
 
 const NOT_ADMIN = { role: { $ne: 'admin' } };
 
@@ -489,20 +489,22 @@ exports.getTransactions = asyncHandler(async (req, res) => {
 });
 
 // @desc    Six-month trends
-// @route   GET /api/admin/analytics
+// @route   GET /api/admin/analytics?tz=Asia/Kolkata
 exports.getAnalytics = asyncHandler(async (req, res) => {
+  const timezone = safeTimeZone(req.query.tz);
   const since = new Date();
-  since.setMonth(since.getMonth() - 6);
-  const byMonth = [
-    { $match: { createdAt: { $gte: since } } },
-    { $group: { _id: { $dateToString: { format: '%Y-%m', date: '$createdAt' } }, count: { $sum: 1 } } },
+  since.setMonth(since.getMonth() - 5, 1); // this month + the 5 before it
+  since.setHours(0, 0, 0, 0);
+  const byMonth = (extraMatch = {}) => [
+    { $match: { ...extraMatch, createdAt: { $gte: since } } },
+    { $group: { _id: { $dateToString: { format: '%Y-%m', date: '$createdAt', timezone } }, count: { $sum: 1 } } },
     { $sort: { _id: 1 } },
   ];
 
   const [reportsByCategory, submissionTrends, userGrowth] = await Promise.all([
     Report.aggregate([{ $group: { _id: '$category', count: { $sum: 1 } } }]),
-    Submission.aggregate(byMonth),
-    User.aggregate(byMonth),
+    Submission.aggregate(byMonth()),
+    User.aggregate(byMonth(NOT_ADMIN)),
   ]);
 
   res.json({ success: true, data: { reportsByCategory, submissionTrends, userGrowth } });
@@ -571,11 +573,12 @@ exports.deleteSubmission = asyncHandler(async (req, res) => {
   });
 });
 
-// @desc    Data for the admin dashboard charts (last 30 days)
-// @route   GET /api/admin/dashboard-analytics
+// @desc    Data for the admin analytics charts (last 30 days)
+// @route   GET /api/admin/dashboard-analytics?tz=Asia/Kolkata
 exports.getDashboardAnalytics = asyncHandler(async (req, res) => {
   const since = daysAgo(30);
-  const byDay = { $dateToString: { format: '%Y-%m-%d', date: '$createdAt' } };
+  // Group by the admin's own calendar day (sent as ?tz=), not by UTC
+  const byDay = { $dateToString: { format: '%Y-%m-%d', date: '$createdAt', timezone: safeTimeZone(req.query.tz) } };
 
   const [
     submissions, userGrowth, categories, status, totalUsers, activeUsers,
@@ -591,7 +594,7 @@ exports.getDashboardAnalytics = asyncHandler(async (req, res) => {
       { $group: { _id: byDay, count: { $sum: 1 } } },
       { $sort: { _id: 1 } },
     ]),
-    Submission.aggregate([{ $group: { _id: '$type', count: { $sum: 1 }, totalCredits: { $sum: '$creditsAwarded' } } }]),
+    Submission.aggregate([{ $group: { _id: '$wasteType', count: { $sum: 1 }, totalCredits: { $sum: '$creditsAwarded' } } }]),
     Submission.aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]),
     User.countDocuments(NOT_ADMIN),
     Submission.distinct('user', { createdAt: { $gte: since } }),

@@ -240,3 +240,14 @@ body.admin .sidebar-close { color: var(--a-sidebar-text); }
 .member-card { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.75rem; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--bg-body); }
 .member-card .avatar { width: 36px; height: 36px; }
 .badge svg { width: 12px; height: 12px; }
+
+/* ---------- Analytics ---------- */
+/* 6 columns: a normal card takes half (3), .third a third (2), .wide the full row */
+.chart-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; }
+.chart-card { min-width: 0; grid-column: span 3; } /* min-width 0 lets the canvas shrink */
+.chart-card.third { grid-column: span 2; }
+.chart-card.wide { grid-column: 1 / -1; }
+.chart-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+.chart-box { position: relative; height: 260px; }
+.chart-card.wide .chart-box { height: 300px; }
+@media (max-width: 900px) { .chart-card, .chart-card.third { grid-column: 1 / -1; } }

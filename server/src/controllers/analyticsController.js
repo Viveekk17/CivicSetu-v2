@@ -2,7 +2,7 @@ const axios = require('axios');
 const User = require('../models/User');
 const Submission = require('../models/Submission');
 const Transaction = require('../models/Transaction');
-const { asyncHandler, escapeRegex } = require('../utils/helpers');
+const { asyncHandler, escapeRegex, safeTimeZone } = require('../utils/helpers');
 
 // Rough conversion factors used across the app
 const CO2_PER_KG_WASTE = 0.5; // kg CO₂ saved per kg of waste removed
@@ -178,18 +178,6 @@ exports.getAirQuality = asyncHandler(async (req, res) => {
     res.status(502).json({ success: false, message: 'Could not reach the air quality service' });
   }
 });
-
-/** Start date + $group key for each analytics period. */
-/** A valid IANA time zone name from the browser (e.g. "Asia/Kolkata"), else UTC. */
-const safeTimeZone = (tz) => {
-  try {
-    if (typeof tz === 'string' && tz) {
-      new Intl.DateTimeFormat('en', { timeZone: tz });
-      return tz;
-    }
-  } catch { /* invalid name */ }
-  return 'UTC';
-};
 
 /** Group by the user's local hour/day/month so the chart labels line up. */
 const periodConfig = (period, timezone) => {

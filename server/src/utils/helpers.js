@@ -42,4 +42,15 @@ const publicUser = (user) => ({
   createdAt: user.createdAt,
 });
 
-module.exports = { asyncHandler, escapeRegex, safeJsonParse, makeTicketId, publicUser };
+/** A valid IANA time zone name from the browser (e.g. "Asia/Kolkata"), else UTC. */
+const safeTimeZone = (tz) => {
+  try {
+    if (typeof tz === 'string' && tz) {
+      new Intl.DateTimeFormat('en', { timeZone: tz });
+      return tz;
+    }
+  } catch { /* invalid name */ }
+  return 'UTC';
+};
+
+module.exports = { asyncHandler, escapeRegex, safeJsonParse, makeTicketId, publicUser, safeTimeZone };

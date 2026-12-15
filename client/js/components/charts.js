@@ -54,6 +54,7 @@ export function lineChart(canvas, labels, data, label = 'Value') {
       datasets: [{
         label, data, fill: true, backgroundColor: fill,
         borderColor: COLORS.primary, borderWidth: 2.5, tension: 0.35,
+        cubicInterpolationMode: 'monotone', // smooth, but never dips below the real values
         pointRadius: 3, pointBackgroundColor: '#fff', pointBorderColor: COLORS.primary, pointHoverRadius: 6,
       }],
     },
@@ -74,7 +75,10 @@ export function barChart(canvas, labels, datasets, { stacked = false, horizontal
     },
     options: {
       indexAxis: horizontal ? 'y' : 'x',
-      scales: { x: { ...axes.x, stacked }, y: { ...axes.y, stacked } },
+      // Horizontal bars swap the axes: the numbers are then on x
+      scales: horizontal
+        ? { x: { ...axes.y, stacked }, y: { ...axes.x, stacked } }
+        : { x: { ...axes.x, stacked }, y: { ...axes.y, stacked } },
       plugins: { legend: { display: datasets.length > 1, position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } } },
     },
   });
