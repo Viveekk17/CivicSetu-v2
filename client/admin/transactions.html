@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transactions — CivicSetu Admin</title>
+  <link rel="icon" type="image/png" href="/assets/civicsetu-brand.png">
+
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/admin.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide@1.91.0/dist/umd/lucide.min.js" defer></script>
+  <script type="module" src="/js/pages/admin/transactions.js"></script>
+</head>
+<body>
+  <aside id="sidebar" class="sidebar"></aside>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <div class="main-col">
+    <header id="header" class="header"></header>
+
+    <main id="page" class="page">
+      <div class="page-head animate-fade-up">
+        <div>
+          <p class="eyebrow">Manage</p>
+          <h1 class="page-title">Transactions</h1>
+          <p class="page-subtitle">Every credit earned and spent on the platform, newest first.</p>
+        </div>
+      </div>
+
+      <section class="a-kpis" id="kpis"></section>
+
+      <section class="card table-card animate-fade-up mt-lg">
+        <div class="card-header" style="flex-wrap:wrap">
+          <div class="chip-row" id="type-chips">
+            <button class="chip active" data-type="">All</button>
+            <button class="chip" data-type="earned">Earned</button>
+            <button class="chip" data-type="redeemed">Redeemed</button>
+          </div>
+          <div class="flex gap-sm grow" style="justify-content:flex-end">
+            <label class="input-icon" style="min-width:260px"><i data-lucide="search"></i><input class="input" id="search" placeholder="Citizen, email or ticket"></label>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Date</th><th>Citizen</th><th>Type</th><th>Description</th><th class="text-right">Amount</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="pager-row">
+          <span id="shown"></span>
+          <div class="pager" id="pager"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

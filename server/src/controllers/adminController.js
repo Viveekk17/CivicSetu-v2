@@ -7,7 +7,7 @@ const Post = require('../models/Post');
 const { calculateCredits } = require('../utils/creditCalculator');
 const TreeRedemption = require('../models/TreeRedemption');
 const { sendStatusUpdateEmail, sendAdminMessageEmail } = require('../utils/mailService');
-const { asyncHandler } = require('../utils/helpers');
+const { asyncHandler, escapeRegex } = require('../utils/helpers');
 
 const NOT_ADMIN = { role: { $ne: 'admin' } };
 
@@ -445,22 +445,46 @@ exports.getCommunityDetails = asyncHandler(async (req, res) => {
   res.json({ success: true, data: community });
 });
 
-// @desc    Latest 100 transactions
-// @route   GET /api/admin/transactions
+// @desc    All transactions, newest first (paged)
+// @route   GET /api/admin/transactions?type=&q=&page=&limit=
 exports.getTransactions = asyncHandler(async (req, res) => {
-  const all = await Transaction.find()
-    .populate('user', 'name email profilePicture')
-    .populate('metadata.treeId', 'name cost')
-    .sort({ createdAt: -1 })
-    .limit(100);
+  const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
+  const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 25, 1), 100);
+
+  const filter = {};
+  if (['earned', 'redeemed'].includes(req.query.type)) filter.type = req.query.type;
+
+  // Search the description, or the citizen's name / email
+  const q = String(req.query.q || '').trim();
+  if (q) {
+    const rx = new RegExp(escapeRegex(q), 'i');
+    const users = await User.find({ $or: [{ name: rx }, { email: rx }] }).select('_id');
+    filter.$or = [{ description: rx }, { user: { $in: users.map((u) => u._id) } }];
+  }
+
+  const [items, total, byType] = await Promise.all([
+    Transaction.find(filter)
+      .populate('user', 'name email profilePicture')
+      .populate('metadata.treeId', 'name cost')
+      .sort({ createdAt: -1 })
+      .skip((page - 1) * limit)
+      .limit(limit),
+    Transaction.countDocuments(filter),
+    // Platform-wide totals (not affected by the filter)
+    Transaction.aggregate([{ $group: { _id: '$type', amount: { $sum: '$amount' }, count: { $sum: 1 } } }]),
+  ]);
+
+  const totals = { earned: 0, redeemed: 0, earnedCount: 0, redeemedCount: 0 };
+  byType.forEach((t) => {
+    if (t._id in totals) {
+      totals[t._id] = t.amount;
+      totals[`${t._id}Count`] = t.count;
+    }
+  });
 
   res.json({
     success: true,
-    data: {
-      all,
-      earned: all.filter((t) => t.type === 'earned'),
-      redeemed: all.filter((t) => t.type === 'redeemed'),
-    },
+    data: { items, totals, pagination: { page, limit, total, pages: Math.ceil(total / limit) } },
   });
 });
 
